@@ -138,3 +138,175 @@
       <div class="card">
         <div style="text-align:center; margin-bottom:18px;">
           <h2 style="color:#1E3A8A;" data-i18n="loginTitle">تسجيل الدخول للمنصة</h2>
+  <div id="installAppBanner" class="hidden" style="position:fixed; bottom:16px; left:16px; right:16px; max-width:480px; margin:0 auto; background:#1E3A8A; color:#FFFFFF; padding:14px 18px; border-radius:16px; box-shadow:0 10px 25px rgba(15,23,42,0.3); z-index:9999; display:flex; align-items:center; justify-content:space-between; gap:12px; border:2px solid #F59E0B;">
+    <div>
+      <strong style="display:block; font-size:14px;">📲 تثبيت برنامج V-School</strong>
+      <span id="installSubText" style="font-size:12px; color:#E2E8F0;">ثبّت المنصة كبرنامج مستقل على جهازك</span>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button type="button" onclick="triggerInstallApp()" style="background:#F59E0B; color:#0F172A; border:none; padding:8px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer;">تثبيت الآن</button>
+      <button type="button" onclick="document.getElementById('installAppBanner').classList.add('hidden')" style="background:rgba(255,255,255,0.15); color:#fff; border:none; padding:8px 10px; border-radius:10px; font-size:12px; cursor:pointer;">✕</button>
+    </div>
+  </div>
+
+  <script>
+    const SB_URL = 'https://supabase.co';
+    const SB_KEY = 'sb_publishable_jq8XwNw273J0eCw1ko36GQ_26TvW0sI';
+
+    async function sbFetch(table, queryStr = '', method = 'GET', bodyObj = null) {
+      const headers = {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation'
+      };
+      const opts = { method: method, headers: headers };
+      if (bodyObj) opts.body = JSON.stringify(bodyObj);
+      const res = await fetch(SB_URL + '/rest/v1/' + table + queryStr, opts);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+
+    let deferredPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandalone) document.getElementById('installAppBanner').classList.remove('hidden');
+    });
+
+    function triggerInstallApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(choice) {
+          if (choice.outcome === 'accepted') document.getElementById('installAppBanner').classList.add('hidden');
+          deferredPrompt = null;
+        });
+      } else {
+        alert('لتثبيت المنصة كبرنامج مستقل على جهازك:\n1. في أندرويد أو الكمبيوتر: اضغط النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر "الإضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".\n2. في آيفون أو آيباد: اضغط أيقونة المشاركة (↑) ثم اختر "إضافة إلى الصفحة الرئيسية".');
+      }
+    }
+
+    let currentUser = null, platformSettings = null, allBranches = [], allClasses = [], allUsers = [], lastGeneratedText = '';
+    let currentLang = localStorage.getItem('vschool_lang') || 'ar';
+
+    const i18n = {
+      ar: { back: "رجوع", newsTag: "إعلان", adArea: "مساحة إعلانية رسمية", loginNow: "دخول المنصة", f1Title: "فصول وسبورة تفاعلية", f1Desc: "سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.", f2Title: "اختبارات مراقبة (100%)", f2Desc: "نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.", socialTitle: "تواصل مع الأكاديمية", socialDesc: "للاستفسار عن الفروع أو الحصول على رابط الدخول الخاص بك:", loginTitle: "تسجيل الدخول للمنصة", tokenAuto: "✓ تم التعرف على رابطك الخاص تلقائياً", userLabel: "اسم المستخدم", passLabel: "كلمة المرور (أو المؤقتة)", enterBtn: "تسجيل الدخول", mandatoryTag: "إجراء أمني إجباري", newPassHeading: "تعيين كلمة مرور جديدة", newPassSub: "يجب تغيير كلمة المرور المؤقتة وتأكيدها للدخول إلى صفحتك الخاصة.", newPassInput: "كلمة المرور الجديدة", confirmPassInput: "تأكيد كلمة المرور الجديدة", savePassBtn: "حفظ والدخول لصفحتي", logoutBtn: "تسجيل الخروج" },
+      en: { back: "Back", newsTag: "Notice", adArea: "Official Ad Space", loginNow: "Enter Platform", f1Title: "Live Classes & Whiteboard", f1Desc: "Smart whiteboard and live streaming per branch, grade, and section.", f2Title: "Proctored Exams (100%)", f2Desc: "Electronic & manual exams across 2 semesters fixed at 100% total grade.", socialTitle: "Contact Academy", socialDesc: "Inquire about branches or request your private access link:", loginTitle: "Platform Login", tokenAuto: "✓ Your private access link was detected", userLabel: "Username", passLabel: "Password (or Temporary)", enterBtn: "Login", mandatoryTag: "Mandatory Security Step", newPassHeading: "Set New Password", newPassSub: "You must change and confirm your temporary password to enter.", newPassInput: "New Password", confirmPassInput: "Confirm New Password", savePassBtn: "Save & Enter Dashboard", logoutBtn: "Logout" }
+    };
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtnLabel').innerText = currentLang === 'ar' ? 'English' : 'عربي';
+      document.getElementById('backArrow').innerText = currentLang === 'ar' ? '→' : '←';
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[currentLang][k]) el.innerText = i18n[currentLang][k];
+      });
+      if (platformSettings) {
+        document.getElementById('headerPlatformName').innerText = currentLang === 'ar' ? platformSettings.platform_name_ar + ' | V-School' : platformSettings.platform_name_en;
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('vschool_lang', currentLang);
+      applyLanguage();
+    }
+
+    function navigateTo(pageId, push) {
+      if (push === undefined) push = true;
+      ['home', 'login', 'change-password', 'dashboard'].forEach(function(p) {
+        document.getElementById('page-' + p).classList.add('hidden');
+      });
+      document.getElementById('page-' + pageId).classList.remove('hidden');
+      document.getElementById('backBtn').classList.toggle('hidden', pageId === 'home');
+      document.getElementById('headerSpacer').classList.toggle('hidden', pageId !== 'home');
+      if (push) history.pushState({ page: pageId }, '', '#' + pageId);
+    }
+
+    function goBack() {
+      if (history.state && history.state.page !== 'home') history.back();
+      else navigateTo('home');
+    }
+    window.addEventListener('popstate', function(e) {
+      navigateTo(e.state && e.state.page ? e.state.page : 'home', false);
+    });
+
+    window.addEventListener('DOMContentLoaded', function() {
+      applyLanguage();
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('token')) {
+        navigateTo('login');
+        document.getElementById('tokenBadge').classList.remove('hidden');
+        if (params.get('user')) document.getElementById('loginUser').value = params.get('user');
+      } else {
+        history.replaceState({ page: 'home' }, '', '#home');
+      }
+      loadPlatformSettings();
+    });
+
+    async function loadPlatformSettings() {
+      try {
+        const rows = await sbFetch('platform_settings', '?id=eq.1');
+        if (rows && rows.length > 0) {
+          platformSettings = rows[0];
+          document.getElementById('homeTickerText').innerText = platformSettings.announcement_ticker;
+          document.getElementById('homeBannerTitle').innerText = platformSettings.banner_title;
+          document.getElementById('homeBannerDesc').innerText = platformSettings.banner_subtitle;
+          document.getElementById('homeFbLink').href = platformSettings.facebook_url;
+          document.getElementById('homeWaLink').href = 'https://wa.me' + platformSettings.whatsapp_number;
+          applyLanguage();
+        }
+      } catch (e) {}
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.innerText = 'جاري التحقق...';
+      try {
+        const u = encodeURIComponent(document.getElementById('loginUser').value.trim());
+        const p = encodeURIComponent(document.getElementById('loginPass').value.trim());
+        const token = new URLSearchParams(window.location.search).get('token');
+        let q = '?username=eq.' + u + '&password=eq.' + p;
+        if (token) q += '&access_token=eq.' + encodeURIComponent(token);
+        const rows = await sbFetch('users', q);
+        btn.innerText = i18n[currentLang].enterBtn;
+        if (!rows || rows.length === 0) {
+          alert('خطأ في اسم المستخدم أو كلمة المرور أو الرابط الخاص!');
+          return;
+        }
+        const data = rows[0];
+        if (!data.is_subscription_active && data.role !== 'super_admin') {
+          alert('الحساب موقوف لعدم السداد المالي.');
+          return;
+        }
+        currentUser = data;
+        if (data.is_first_login) navigateTo('change-password');
+        else openUserDashboard();
+      } catch (err) {
+        btn.innerText = i18n[currentLang].enterBtn;
+        alert('تأكد من اتصال الإنترنت وأعد المحاولة.');
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('newPass1').value;
+      const p2 = document.getElementById('newPass2').value;
+      if (p1 !== p2) { alert('كلمتا المرور غير متطابقتين!'); return; }
+      await sbFetch('users', '?id=eq.' + currentUser.id, 'PATCH', { password: p1, is_first_login: false });
+      currentUser.is_first_login = false;
+      openUserDashboard();
+    }
+
+    async function openUserDashboard() {
+      navigateTo('dashboard');
+      const roles = { super_admin: 'مدير المنصة العام', admin: 'إداري', supervisor: 'مشرف', teacher: 'معلم', student: 'طالب', parent: 'ولي أمر' };
