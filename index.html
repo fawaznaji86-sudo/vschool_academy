@@ -2,133 +2,88 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1E3A8A" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>أكاديمية فيرتشوال سكول | V-School</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; background-color: #F8FAFC; color: #0F172A; line-height: 1.6; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+    body { font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif; background: #F8FAFC; color: #0F172A; line-height: 1.6; }
     .hidden { display: none !important; }
-    header { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; box-shadow: 0 2px 6px rgba(15,23,42,0.04); position: sticky; top: 0; z-index: 50; padding: 10px 16px; }
-    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .logo-box { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
-    .logo-box svg { width: 52px; height: 52px; }
-    .brand-title { font-size: 15px; font-weight: 800; color: #1E3A8A; margin-top: 2px; }
-    .btn { cursor: pointer; border: none; border-radius: 10px; font-family: inherit; font-weight: 700; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
-    .btn-primary { background: #1E3A8A; color: #FFFFFF; padding: 11px 20px; font-size: 14px; }
-    .btn-secondary { background: #0D9488; color: #FFFFFF; padding: 11px 20px; font-size: 14px; }
-    .btn-accent { background: #F59E0B; color: #0F172A; padding: 12px 24px; font-size: 15px; box-shadow: 0 4px 10px rgba(245,158,11,0.3); }
+    header { background: #fff; border-bottom: 1px solid #E2E8F0; padding: 10px 16px; position: sticky; top: 0; z-index: 50; }
+    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .logo-box { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+    .brand-title { font-size: 15px; font-weight: 800; color: #1E3A8A; }
+    .btn { cursor: pointer; border: none; border-radius: 10px; font-weight: 700; padding: 10px 18px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+    .btn-primary { background: #1E3A8A; color: #fff; }
+    .btn-secondary { background: #0D9488; color: #fff; }
+    .btn-accent { background: #F59E0B; color: #0F172A; }
     .btn-outline { background: transparent; border: 1.5px solid #0D9488; color: #0D9488; padding: 6px 12px; font-size: 12px; }
     .btn-back { background: #F1F5F9; color: #334155; padding: 6px 12px; font-size: 12px; }
     .btn-danger { background: #FFE4E6; color: #E11D48; padding: 8px 14px; font-size: 13px; }
     .w-full { width: 100%; }
-    main { flex-grow: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 18px 14px; }
-    .card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); margin-bottom: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .ticker-bar { background: #1E3A8A; color: #FFFFFF; padding: 8px 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; overflow: hidden; }
-    .ticker-badge { background: #F59E0B; color: #0F172A; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 6px; white-space: nowrap; }
-    .ticker-wrap { overflow: hidden; white-space: nowrap; width: 100%; font-size: 13px; }
-    .ticker-move { display: inline-block; animation: ticker 22s linear infinite; }
-    [dir="ltr"] .ticker-move { animation: ticker-ltr 22s linear infinite; }
-    @keyframes ticker { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-    @keyframes ticker-ltr { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-    .hero-banner { background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #0D9488 100%); color: #FFFFFF; border-radius: 20px; padding: 28px 22px; margin-bottom: 18px; box-shadow: 0 8px 20px rgba(30,58,138,0.18); }
-    .hero-tag { background: rgba(255,255,255,0.2); font-size: 12px; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
-    .hero-banner h1 { font-size: 24px; font-weight: 800; margin-bottom: 10px; line-height: 1.35; }
-    .hero-banner p { font-size: 14px; color: #E2E8F0; margin-bottom: 18px; max-width: 600px; }
-    .auth-box { max-width: 420px; margin: 16px auto; }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-family: inherit; font-size: 14px; background: #FFFFFF; color: #0F172A; }
-    input:focus, select:focus { outline: none; border-color: #1E3A8A; }
-    input[type="checkbox"], input[type="radio"] { width: auto; }
-    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; background: #FFFFFF; padding: 10px; border-radius: 14px; border: 1px solid #E2E8F0; margin-bottom: 16px; }
-    .dash-tab { background: #F1F5F9; color: #475569; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
-    .tab-active { background: #1E3A8A !important; color: #FFFFFF !important; }
-    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; display: inline-block; }
-    .badge-blue { background: #DBEAFE; color: #1E3A8A; }
-    .badge-teal { background: #CCFBF1; color: #0F766E; }
-    .badge-amber { background: #FEF3C7; color: #92400E; }
+    main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .ticker-bar { background: #1E3A8A; color: #fff; padding: 8px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; overflow: hidden; }
+    .ticker-badge { background: #F59E0B; color: #0F172A; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+    .hero { background: linear-gradient(135deg, #1E3A8A, #0D9488); color: #fff; border-radius: 18px; padding: 26px 20px; margin-bottom: 16px; }
+    .hero h1 { font-size: 22px; margin: 8px 0; }
+    .hero p { font-size: 14px; opacity: 0.95; margin-bottom: 16px; }
+    .auth-box { max-width: 400px; margin: 16px auto; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    input, select { width: 100%; padding: 10px; border: 1.5px solid #CBD5E1; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+    input[type="checkbox"], input[type="radio"] { width: auto; margin: 0; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tab { background: #E2E8F0; color: #334155; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
+    .tab-active { background: #1E3A8A; color: #fff; }
+    .badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #DBEAFE; color: #1E3A8A; display: inline-block; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px; border-bottom: 1px solid #E2E8F0; text-align: right; }
-    th { background: #F1F5F9; font-weight: 700; }
-    .social-row { display: flex; gap: 10px; margin-top: 12px; }
-    .btn-fb { background: #2563EB; color: #fff; flex: 1; padding: 10px; font-size: 13px; }
-    .btn-wa { background: #059669; color: #fff; flex: 1; padding: 10px; font-size: 13px; }
+    th, td { padding: 8px; border-bottom: 1px solid #E2E8F0; text-align: right; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="header-inner">
-      <button type="button" id="backBtn" onclick="goBack()" class="btn btn-back hidden">
-        <span id="backArrow">→</span><span data-i18n="back">رجوع</span>
-      </button>
-      <div id="headerSpacer" style="width:65px;"></div>
-
-      <div class="logo-box" onclick="navigateTo('home')">
-        <svg xmlns="http://w3.org" viewBox="0 0 240 240">
-          <defs>
-            <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1E3A8A" /><stop offset="100%" stop-color="#0D9488" />
-            </linearGradient>
-            <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#F59E0B" /><stop offset="100%" stop-color="#FBBF24" />
-            </linearGradient>
-          </defs>
+      <button type="button" id="backBtn" class="btn btn-back hidden">→ رجوع</button>
+      <div id="spacer" style="width:60px;"></div>
+      <div class="logo-box" id="logoHomeBtn">
+        <svg viewBox="0 0 240 240" width="48" height="48">
           <rect x="16" y="16" width="208" height="208" rx="48" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="4"/>
-          <path d="M120 38 L184 62 V116 C184 158 156 188 120 202 C84 188 56 158 56 116 V62 L120 38 Z" fill="url(#shieldGrad)"/>
+          <path d="M120 38 L184 62 V116 C184 158 156 188 120 202 C84 188 56 158 56 116 V62 L120 38 Z" fill="#1E3A8A"/>
           <path d="M82 88 L120 156 L158 88 L142 88 L120 128 L98 88 Z" fill="#FFFFFF"/>
-          <circle cx="120" cy="72" r="9" fill="url(#accentGrad)"/>
-          <path d="M92 78 Q120 62 148 78" fill="none" stroke="url(#accentGrad)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="120" cy="72" r="9" fill="#F59E0B"/>
         </svg>
-        <span id="headerPlatformName" class="brand-title">أكاديمية فيرتشوال سكول | V-School</span>
+        <span id="platformTitle" class="brand-title">أكاديمية فيرتشوال سكول | V-School</span>
       </div>
-
-      <button type="button" onclick="toggleLanguage()" class="btn btn-outline">
-        <span id="langBtnLabel">English</span>
-      </button>
+      <button type="button" id="langBtn" class="btn btn-outline">English</button>
     </div>
   </header>
 
   <main>
     <section id="page-home">
       <div class="ticker-bar">
-        <span class="ticker-badge" data-i18n="newsTag">إعلان</span>
-        <div class="ticker-wrap">
-          <div id="homeTickerText" class="ticker-move">مرحباً بكم في أكاديمية فيرتشوال سكول - التسجيل متاح الآن للفصلين الدراسيين في جميع الفروع.</div>
-        </div>
+        <span class="ticker-badge" id="t-news">إعلان</span>
+        <marquee id="tickerText" style="font-size:13px;">مرحباً بكم في أكاديمية فيرتشوال سكول - التسجيل متاح الآن للفصلين الدراسيين في جميع الفروع.</marquee>
       </div>
-
-      <div class="hero-banner">
-        <span class="hero-tag" data-i18n="adArea">مساحة إعلانية رسمية</span>
-        <h1 id="homeBannerTitle">مدرسة حقيقية متكاملة بين يديك.. أينما كنت</h1>
-        <p id="homeBannerDesc">فصول تفاعلية مباشرة، سبورة ذكية لكل شعبة، واختبارات مراقبة باحترافية عالية.</p>
+      <div class="hero">
+        <span style="background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:12px; font-size:12px;" id="t-ad">مساحة إعلانية رسمية</span>
+        <h1 id="bannerTitle">مدرسة حقيقية متكاملة بين يديك.. أينما كنت</h1>
+        <p id="bannerDesc">فصول تفاعلية مباشرة، سبورة ذكية لكل شعبة، واختبارات مراقبة باحترافية عالية.</p>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button type="button" onclick="navigateTo('login')" class="btn btn-accent" data-i18n="loginNow">دخول المنصة</button>
-          <button type="button" onclick="triggerInstallApp()" class="btn" style="background:rgba(255,255,255,0.22); color:#fff; padding:12px 18px; font-size:14px;">📲 تثبيت كبرنامج</button>
+          <button type="button" id="goLoginBtn" class="btn btn-accent">دخول المنصة</button>
+          <button type="button" id="installBtn" class="btn" style="background:rgba(255,255,255,0.25); color:#fff;">📲 تثبيت كبرنامج</button>
         </div>
       </div>
-
-      <div class="grid-3">
+      <div class="grid">
+        <div class="card"><h3 style="color:#1E3A8A;" id="t-f1">فصول وسبورة تفاعلية</h3><p style="font-size:13px; color:#475569;" id="t-f1d">سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.</p></div>
+        <div class="card"><h3 style="color:#0D9488;" id="t-f2">اختبارات مراقبة (100%)</h3><p style="font-size:13px; color:#475569;" id="t-f2d">نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.</p></div>
         <div class="card">
-          <h3 style="color:#1E3A8A; margin-bottom:6px;" data-i18n="f1Title">فصول وسبورة تفاعلية</h3>
-          <p style="font-size:13px; color:#475569;" data-i18n="f1Desc">سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.</p>
-        </div>
-        <div class="card">
-          <h3 style="color:#0D9488; margin-bottom:6px;" data-i18n="f2Title">اختبارات مراقبة (100%)</h3>
-          <p style="font-size:13px; color:#475569;" data-i18n="f2Desc">نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.</p>
-        </div>
-        <div class="card">
-          <h3 style="margin-bottom:6px;" data-i18n="socialTitle">تواصل مع الأكاديمية</h3>
-          <p style="font-size:13px; color:#475569;" data-i18n="socialDesc">للاستفسار عن الفروع أو الحصول على رابط الدخول الخاص بك:</p>
-          <div class="social-row">
-            <a id="homeFbLink" href="https://facebook.com" target="_blank" class="btn btn-fb">Facebook</a>
-            <a id="homeWaLink" href="https://wa.me" target="_blank" class="btn btn-wa">WhatsApp</a>
+          <h3 id="t-soc">تواصل مع الأكاديمية</h3>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <a id="fbLink" href="https://facebook.com" target="_blank" class="btn" style="background:#2563EB; color:#fff; flex:1;">Facebook</a>
+            <a id="waLink" href="https://wa.me" target="_blank" class="btn" style="background:#059669; color:#fff; flex:1;">WhatsApp</a>
           </div>
         </div>
       </div>
@@ -136,177 +91,62 @@
 
     <section id="page-login" class="hidden auth-box">
       <div class="card">
-        <div style="text-align:center; margin-bottom:18px;">
-          <h2 style="color:#1E3A8A;" data-i18n="loginTitle">تسجيل الدخول للمنصة</h2>
-  <div id="installAppBanner" class="hidden" style="position:fixed; bottom:16px; left:16px; right:16px; max-width:480px; margin:0 auto; background:#1E3A8A; color:#FFFFFF; padding:14px 18px; border-radius:16px; box-shadow:0 10px 25px rgba(15,23,42,0.3); z-index:9999; display:flex; align-items:center; justify-content:space-between; gap:12px; border:2px solid #F59E0B;">
-    <div>
-      <strong style="display:block; font-size:14px;">📲 تثبيت برنامج V-School</strong>
-      <span id="installSubText" style="font-size:12px; color:#E2E8F0;">ثبّت المنصة كبرنامج مستقل على جهازك</span>
-    </div>
-    <div style="display:flex; gap:6px;">
-      <button type="button" onclick="triggerInstallApp()" style="background:#F59E0B; color:#0F172A; border:none; padding:8px 14px; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer;">تثبيت الآن</button>
-      <button type="button" onclick="document.getElementById('installAppBanner').classList.add('hidden')" style="background:rgba(255,255,255,0.15); color:#fff; border:none; padding:8px 10px; border-radius:10px; font-size:12px; cursor:pointer;">✕</button>
-    </div>
-  </div>
+        <h2 style="color:#1E3A8A; text-align:center; margin-bottom:14px;" id="t-login">تسجيل الدخول للمنصة</h2>
+        <p id="tokenMsg" class="hidden badge" style="margin-bottom:10px;">✓ تم التعرف على رابطك الخاص</p>
+        <form id="loginForm">
+          <label id="t-user">اسم المستخدم</label>
+          <input type="text" id="loginUser" required />
+          <label id="t-pass">كلمة المرور (أو المؤقتة)</label>
+          <input type="password" id="loginPass" required />
+          <button type="submit" id="loginBtn" class="btn btn-primary w-full">تسجيل الدخول</button>
+        </form>
+      </div>
+    </section>
 
-  <script>
-    const SB_URL = 'https://supabase.co';
-    const SB_KEY = 'sb_publishable_jq8XwNw273J0eCw1ko36GQ_26TvW0sI';
+    <section id="page-change-password" class="hidden auth-box">
+      <div class="card" style="border:2px solid #F59E0B;">
+        <h2 style="text-align:center; margin-bottom:10px;">تعيين كلمة مرور جديدة</h2>
+        <p style="font-size:12px; color:#64748B; text-align:center; margin-bottom:14px;">يجب تغيير كلمة المرور المؤقتة للدخول إلى لوحة التحكم.</p>
+        <form id="changePassForm">
+          <label>كلمة المرور الجديدة</label>
+          <input type="password" id="newPass1" minlength="6" required />
+          <label>تأكيد كلمة المرور الجديدة</label>
+          <input type="password" id="newPass2" minlength="6" required />
+          <button type="submit" class="btn btn-secondary w-full">حفظ والدخول</button>
+        </form>
+      </div>
+    </section>
 
-    async function sbFetch(table, queryStr = '', method = 'GET', bodyObj = null) {
-      const headers = {
-        'apikey': SB_KEY,
-        'Authorization': 'Bearer ' + SB_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=representation'
-      };
-      const opts = { method: method, headers: headers };
-      if (bodyObj) opts.body = JSON.stringify(bodyObj);
-      const res = await fetch(SB_URL + '/rest/v1/' + table + queryStr, opts);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
-    }
+    <section id="page-dashboard" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span id="dashRole" class="badge"></span>
+          <h2 id="dashName" style="font-size:18px; margin-top:6px;"></h2>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-danger">تسجيل الخروج</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab tab-active" data-tab="classes">الفصول والسبورة</button>
+        <button type="button" class="tab" data-tab="exams">الاختبارات (100%)</button>
+        <button type="button" class="tab" data-tab="messages">التواصل</button>
+        <button type="button" class="tab hidden" id="tabBtn-users" data-tab="users">المستخدمون والروابط</button>
+        <button type="button" class="tab hidden" id="tabBtn-branches" data-tab="branches">الفروع</button>
+        <button type="button" class="tab hidden" id="tabBtn-finance" data-tab="finance">المالية</button>
+        <button type="button" class="tab hidden" id="tabBtn-settings" data-tab="settings">الإعدادات</button>
+      </div>
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(function(){});
-    }
-
-    let deferredPrompt = null;
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-
-    window.addEventListener('beforeinstallprompt', function(e) {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (!isStandalone) document.getElementById('installAppBanner').classList.remove('hidden');
-    });
-
-    function triggerInstallApp() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function(choice) {
-          if (choice.outcome === 'accepted') document.getElementById('installAppBanner').classList.add('hidden');
-          deferredPrompt = null;
-        });
-      } else {
-        alert('لتثبيت المنصة كبرنامج مستقل على جهازك:\n1. في أندرويد أو الكمبيوتر: اضغط النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر "الإضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".\n2. في آيفون أو آيباد: اضغط أيقونة المشاركة (↑) ثم اختر "إضافة إلى الصفحة الرئيسية".');
-      }
-    }
-
-    let currentUser = null, platformSettings = null, allBranches = [], allClasses = [], allUsers = [], lastGeneratedText = '';
-    let currentLang = localStorage.getItem('vschool_lang') || 'ar';
-
-    const i18n = {
-      ar: { back: "رجوع", newsTag: "إعلان", adArea: "مساحة إعلانية رسمية", loginNow: "دخول المنصة", f1Title: "فصول وسبورة تفاعلية", f1Desc: "سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.", f2Title: "اختبارات مراقبة (100%)", f2Desc: "نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.", socialTitle: "تواصل مع الأكاديمية", socialDesc: "للاستفسار عن الفروع أو الحصول على رابط الدخول الخاص بك:", loginTitle: "تسجيل الدخول للمنصة", tokenAuto: "✓ تم التعرف على رابطك الخاص تلقائياً", userLabel: "اسم المستخدم", passLabel: "كلمة المرور (أو المؤقتة)", enterBtn: "تسجيل الدخول", mandatoryTag: "إجراء أمني إجباري", newPassHeading: "تعيين كلمة مرور جديدة", newPassSub: "يجب تغيير كلمة المرور المؤقتة وتأكيدها للدخول إلى صفحتك الخاصة.", newPassInput: "كلمة المرور الجديدة", confirmPassInput: "تأكيد كلمة المرور الجديدة", savePassBtn: "حفظ والدخول لصفحتي", logoutBtn: "تسجيل الخروج" },
-      en: { back: "Back", newsTag: "Notice", adArea: "Official Ad Space", loginNow: "Enter Platform", f1Title: "Live Classes & Whiteboard", f1Desc: "Smart whiteboard and live streaming per branch, grade, and section.", f2Title: "Proctored Exams (100%)", f2Desc: "Electronic & manual exams across 2 semesters fixed at 100% total grade.", socialTitle: "Contact Academy", socialDesc: "Inquire about branches or request your private access link:", loginTitle: "Platform Login", tokenAuto: "✓ Your private access link was detected", userLabel: "Username", passLabel: "Password (or Temporary)", enterBtn: "Login", mandatoryTag: "Mandatory Security Step", newPassHeading: "Set New Password", newPassSub: "You must change and confirm your temporary password to enter.", newPassInput: "New Password", confirmPassInput: "Confirm New Password", savePassBtn: "Save & Enter Dashboard", logoutBtn: "Logout" }
-    };
-
-    function applyLanguage() {
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langBtnLabel').innerText = currentLang === 'ar' ? 'English' : 'عربي';
-      document.getElementById('backArrow').innerText = currentLang === 'ar' ? '→' : '←';
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        const k = el.getAttribute('data-i18n');
-        if (i18n[currentLang][k]) el.innerText = i18n[currentLang][k];
-      });
-      if (platformSettings) {
-        document.getElementById('headerPlatformName').innerText = currentLang === 'ar' ? platformSettings.platform_name_ar + ' | V-School' : platformSettings.platform_name_en;
-      }
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      localStorage.setItem('vschool_lang', currentLang);
-      applyLanguage();
-    }
-
-    function navigateTo(pageId, push) {
-      if (push === undefined) push = true;
-      ['home', 'login', 'change-password', 'dashboard'].forEach(function(p) {
-        document.getElementById('page-' + p).classList.add('hidden');
-      });
-      document.getElementById('page-' + pageId).classList.remove('hidden');
-      document.getElementById('backBtn').classList.toggle('hidden', pageId === 'home');
-      document.getElementById('headerSpacer').classList.toggle('hidden', pageId !== 'home');
-      if (push) history.pushState({ page: pageId }, '', '#' + pageId);
-    }
-
-    function goBack() {
-      if (history.state && history.state.page !== 'home') history.back();
-      else navigateTo('home');
-    }
-    window.addEventListener('popstate', function(e) {
-      navigateTo(e.state && e.state.page ? e.state.page : 'home', false);
-    });
-
-    window.addEventListener('DOMContentLoaded', function() {
-      applyLanguage();
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('token')) {
-        navigateTo('login');
-        document.getElementById('tokenBadge').classList.remove('hidden');
-        if (params.get('user')) document.getElementById('loginUser').value = params.get('user');
-      } else {
-        history.replaceState({ page: 'home' }, '', '#home');
-      }
-      loadPlatformSettings();
-    });
-
-    async function loadPlatformSettings() {
-      try {
-        const rows = await sbFetch('platform_settings', '?id=eq.1');
-        if (rows && rows.length > 0) {
-          platformSettings = rows[0];
-          document.getElementById('homeTickerText').innerText = platformSettings.announcement_ticker;
-          document.getElementById('homeBannerTitle').innerText = platformSettings.banner_title;
-          document.getElementById('homeBannerDesc').innerText = platformSettings.banner_subtitle;
-          document.getElementById('homeFbLink').href = platformSettings.facebook_url;
-          document.getElementById('homeWaLink').href = 'https://wa.me' + platformSettings.whatsapp_number;
-          applyLanguage();
-        }
-      } catch (e) {}
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
-      const btn = document.getElementById('loginSubmitBtn');
-      btn.innerText = 'جاري التحقق...';
-      try {
-        const u = encodeURIComponent(document.getElementById('loginUser').value.trim());
-        const p = encodeURIComponent(document.getElementById('loginPass').value.trim());
-        const token = new URLSearchParams(window.location.search).get('token');
-        let q = '?username=eq.' + u + '&password=eq.' + p;
-        if (token) q += '&access_token=eq.' + encodeURIComponent(token);
-        const rows = await sbFetch('users', q);
-        btn.innerText = i18n[currentLang].enterBtn;
-        if (!rows || rows.length === 0) {
-          alert('خطأ في اسم المستخدم أو كلمة المرور أو الرابط الخاص!');
-          return;
-        }
-        const data = rows[0];
-        if (!data.is_subscription_active && data.role !== 'super_admin') {
-          alert('الحساب موقوف لعدم السداد المالي.');
-          return;
-        }
-        currentUser = data;
-        if (data.is_first_login) navigateTo('change-password');
-        else openUserDashboard();
-      } catch (err) {
-        btn.innerText = i18n[currentLang].enterBtn;
-        alert('تأكد من اتصال الإنترنت وأعد المحاولة.');
-      }
-    }
-
-    async function handleChangePassword(e) {
-      e.preventDefault();
-      const p1 = document.getElementById('newPass1').value;
-      const p2 = document.getElementById('newPass2').value;
-      if (p1 !== p2) { alert('كلمتا المرور غير متطابقتين!'); return; }
-      await sbFetch('users', '?id=eq.' + currentUser.id, 'PATCH', { password: p1, is_first_login: false });
-      currentUser.is_first_login = false;
-      openUserDashboard();
-    }
-
-    async function openUserDashboard() {
-      navigateTo('dashboard');
-      const roles = { super_admin: 'مدير المنصة العام', admin: 'إداري', supervisor: 'مشرف', teacher: 'معلم', student: 'طالب', parent: 'ولي أمر' };
+      <div id="panel-classes" class="panel">
+        <div id="addClassBox" class="hidden card">
+          <h3 style="margin-bottom:10px; color:#1E3A8A;">إضافة صف / شعبة</h3>
+          <form id="classForm" class="grid">
+            <select id="classBranch" required></select>
+            <input type="text" id="stageName" placeholder="المرحلة (الثانوية)" required />
+            <input type="text" id="gradeName" placeholder="الصف (الأول الثانوي)" required />
+            <input type="text" id="sectionName" placeholder="الشعبة (أ)" required />
+            <input type="url" id="driveUrl" placeholder="رابط Google Drive" />
+            <button type="submit" class="btn btn-secondary">إنشاء القاعة</button>
+          </form>
+        </div>
+        <div id="classesList" class="grid"></div>
+        <div id="roomBox" class="hidden card" style="border:2px solid #0D9488;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
