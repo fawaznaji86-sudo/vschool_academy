@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#1E3A8A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>أكاديمية فيرتشوال سكول | V-School</title>
+  <link rel="manifest" href="./manifest.json" />
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://jsdelivr.net"></script>
   <style>
@@ -13,13 +14,11 @@
     body { font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; line-height: 1.6; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
     h1, h2, h3, h4, .brand-title { font-family: 'Cairo', 'Inter', sans-serif; }
     .hidden { display: none !important; }
-    
     header { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; box-shadow: 0 2px 6px rgba(15,23,42,0.04); position: sticky; top: 0; z-index: 50; padding: 10px 16px; }
     .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
     .logo-box { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
     .logo-box svg { width: 52px; height: 52px; }
     .brand-title { font-size: 15px; font-weight: 800; color: #1E3A8A; margin-top: 2px; }
-    
     .btn { cursor: pointer; border: none; border-radius: 10px; font-family: inherit; font-weight: 700; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
     .btn-primary { background: #1E3A8A; color: #FFFFFF; padding: 11px 20px; font-size: 14px; }
     .btn-primary:hover { background: #172554; }
@@ -30,13 +29,11 @@
     .btn-back { background: #F1F5F9; color: #334155; padding: 6px 12px; font-size: 12px; }
     .btn-danger { background: #FFE4E6; color: #E11D48; padding: 8px 14px; font-size: 13px; }
     .w-full { width: 100%; }
-
     main { flex-grow: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 18px 14px; }
     .card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); margin-bottom: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-
     .ticker-bar { background: #1E3A8A; color: #FFFFFF; padding: 8px 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; overflow: hidden; }
     .ticker-badge { background: #F59E0B; color: #0F172A; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 6px; white-space: nowrap; }
     .ticker-wrap { overflow: hidden; white-space: nowrap; width: 100%; font-size: 13px; }
@@ -44,19 +41,16 @@
     [dir="ltr"] .ticker-move { animation: ticker-ltr 22s linear infinite; }
     @keyframes ticker { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
     @keyframes ticker-ltr { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-
     .hero-banner { background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #0D9488 100%); color: #FFFFFF; border-radius: 20px; padding: 28px 22px; margin-bottom: 18px; box-shadow: 0 8px 20px rgba(30,58,138,0.18); }
     .hero-tag { background: rgba(255,255,255,0.2); font-size: 12px; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
     .hero-banner h1 { font-size: 24px; font-weight: 800; margin-bottom: 10px; line-height: 1.35; }
     .hero-banner p { font-size: 14px; color: #E2E8F0; margin-bottom: 18px; max-width: 600px; }
-
     .auth-box { max-width: 420px; margin: 16px auto; }
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
     input, select { width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-family: inherit; font-size: 14px; background: #FFFFFF; color: #0F172A; }
     input:focus, select:focus { outline: none; border-color: #1E3A8A; }
     input[type="checkbox"], input[type="radio"] { width: auto; }
-
     .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; background: #FFFFFF; padding: 10px; border-radius: 14px; border: 1px solid #E2E8F0; margin-bottom: 16px; }
     .dash-tab { background: #F1F5F9; color: #475569; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
     .tab-active { background: #1E3A8A !important; color: #FFFFFF !important; }
@@ -64,7 +58,6 @@
     .badge-blue { background: #DBEAFE; color: #1E3A8A; }
     .badge-teal { background: #CCFBF1; color: #0F766E; }
     .badge-amber { background: #FEF3C7; color: #92400E; }
-
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px; border-bottom: 1px solid #E2E8F0; text-align: right; }
     th { background: #F1F5F9; font-weight: 700; }
@@ -146,4 +139,3 @@
     <section id="page-login" class="hidden auth-box">
       <div class="card">
         <div style="text-align:center; margin-bottom:18px;">
-          <h2 style="color:#1E3A8A;" data-i18n="loginTitle">تسجيل الدخول للمنصة</h2>
