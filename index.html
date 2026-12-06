@@ -42,7 +42,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;borde
 
 <main>
   <section id="pg-home">
-    <div class="t-bar"><span class="t-bad" id="t-nws">إعلان</span><marquee id="tkr" style="font-size:13px">مرحباً بكم في أكاديمية فيرتشوال سكول - التسجيل متاح الآن للفصلين الدراسيين.</marquee></div>
+    <div class="t-bar"><span class="t-bad" id="t-nws">إعلان</span><marquee id="tkr" direction="right" style="font-size:13px">مرحباً بكم في أكاديمية فيرتشوال سكول - التسجيل متاح الآن للفصلين الدراسيين.</marquee></div>
     <div class="hero">
       <span style="background:rgba(255,255,255,.2);padding:3px 10px;border-radius:12px;font-size:12px" id="t-ad">مساحة إعلانية رسمية</span>
       <h1 id="bTtl">مدرسة حقيقية متكاملة بين يديك.. أينما كنت</h1>
@@ -124,7 +124,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;borde
 </main>
 
 <script>
-const U = 'https://supabase.co';
+const U = 'https://awblyhbzwijtsqenallg.supabase.co';
+
 const K = 'sb_publishable_jq8XwNw273J0eCw1ko36GQ_26TvW0sI';
 let lng='ar',usr=null,set=null,brns=[],clss=[],usrs=[],lCrd='',defP=null;
 const D={ar:{lb:'English',bk:'→ رجوع',nw:'إعلان',ad:'مساحة إعلانية رسمية',en:'دخول المنصة',in:'📲 تثبيت كبرنامج',f1:'فصول وسبورة تفاعلية',f1d:'سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.',f2:'اختبارات مراقبة (100%)',f2d:'نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.',sc:'تواصل مع الأكاديمية',lg:'تسجيل الدخول للمنصة',us:'اسم المستخدم',ps:'كلمة المرور',bt:'تسجيل الدخول'},en:{lb:'عربي',bk:'← Back',nw:'Notice',ad:'Official Ad Space',en:'Enter Platform',in:'📲 Install App',f1:'Live Classes & Whiteboard',f1d:'Smart whiteboard and live streaming per branch, grade, and section.',f2:'Proctored Exams (100%)',f2d:'Electronic & manual exams across 2 semesters fixed at 100% total.',sc:'Contact Academy',lg:'Platform Login',us:'Username',ps:'Password',bt:'Login'}};
@@ -143,3 +144,10 @@ function opRm(u,t){document.getElementById('rmBox').classList.remove('hidden');d
 async function mkBrn(e){e.preventDefault();await api('branches','','POST',{branch_name:document.getElementById('bNm').value,location:document.getElementById('bLc').value});e.target.reset();ref();}
 async function mkCls(e){e.preventDefault();const r=Math.random().toString(36).slice(2,9);await api('classes_sections','','POST',{branch_id:document.getElementById('cBrn').value,stage_name:document.getElementById('stg').value,grade_name:document.getElementById('grd').value,section_name:document.getElementById('sec').value,drive_folder_url:document.getElementById('drv').value,live_room_id:'vs-'+r,whiteboard_room_id:'vb-'+r});e.target.reset();ref();}
 async function mkExm(e){e.preventDefault();const qs=document.getElementById('qTxt').value?[{text:document.getElementById('qTxt').value,options:[document.getElementById('qO1').value,document.getElementById('qO2').value],correct:0}]:[];await api('exams','','POST',{branch_id:usr.branch_id,class_id:document.getElementById('eCls').value,teacher_id:usr.id,title:document.getElementById('eTtl').value,semester:+document.getElementById('eSem').value,exam_type:document.getElementById('eTyp').value,max_score:+document.getElementById('eMax').value,weight_percentage:+document.getElementById('eWgt').value,questions:qs});e.target.reset();alert('تم الحفظ!');ref();}
+async function mkUsr(e){e.preventDefault();const fn=document.getElementById('uFst').value.trim(),fl=document.getElementById('uFul').value.trim(),un=usrs.some(x=>x.username===fn)?fn+'_'+Math.floor(10+Math.random()*89):fn,ps=Math.random().toString(36).slice(-6).toUpperCase(),tk=Math.random().toString(36).slice(2)+Date.now().toString(36);await api('users','','POST',{branch_id:document.getElementById('uBrn').value,first_name:fn,full_name:fl,username:un,password:ps,access_token:tk,role:document.getElementById('uRol').value,is_first_login:true});const lk=location.origin+location.pathname+'?token='+tk+'&user='+encodeURIComponent(un);lCrd=`مرحباً ${fl}، رابط دخولك لأكاديمية V-School:\n${lk}\nالمستخدم: ${un}\nكلمة المرور: ${ps}`;document.getElementById('crdTxt').innerText=lCrd;document.getElementById('crdBox').classList.remove('hidden');e.target.reset();ref();}
+async function mkFin(e){e.preventDefault();const sid=document.getElementById('fStu').value;await api('financial_records','','POST',{branch_id:usr.branch_id,student_id:sid,amount:+document.getElementById('fAmt').value,notes:document.getElementById('fNot').value,recorded_by:usr.id});await api('users','?id=eq.'+sid,'PATCH',{is_subscription_active:true});e.target.reset();alert('تم التفعيل!');ref();}
+async function mkMsg(e){e.preventDefault();await api('internal_messages','','POST',{branch_id:usr.branch_id,sender_id:usr.id,receiver_id:document.getElementById('mTo').value,message_text:document.getElementById('mBdy').value});document.getElementById('mBdy').value='';ref();}
+async function svSet(e){e.preventDefault();await api('platform_settings','?id=eq.1','PATCH',{platform_name_ar:document.getElementById('sAr').value,platform_name_en:document.getElementById('sEn').value,announcement_ticker:document.getElementById('sTk').value,banner_title:document.getElementById('sBt').value,banner_subtitle:document.getElementById('sBd').value,whatsapp_number:document.getElementById('sWa').value});alert('تم الحفظ!');}
+</script>
+</body>
+</html>
