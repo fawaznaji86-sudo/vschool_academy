@@ -150,3 +150,147 @@
         <div id="classesList" class="grid"></div>
         <div id="roomBox" class="hidden card" style="border:2px solid #0D9488;">
           <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+  <script>
+    const SB_URL = 'https://supabase.co';
+    const SB_KEY = 'sb_publishable_jq8XwNw273J0eCw1ko36GQ_26TvW0sI';
+    let lang = 'ar', user = null, settings = null, branches = [], classes = [], users = [], lastCred = '', deferredPrompt = null;
+
+    const dict = {
+      ar: { langBtn: 'English', back: '→ رجوع', news: 'إعلان', ad: 'مساحة إعلانية رسمية', loginNow: 'دخول المنصة', f1: 'فصول وسبورة تفاعلية', f1d: 'سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.', f2: 'اختبارات مراقبة (100%)', f2d: 'نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.', soc: 'تواصل مع الأكاديمية', login: 'تسجيل الدخول للمنصة', user: 'اسم المستخدم', pass: 'كلمة المرور (أو المؤقتة)', btn: 'تسجيل الدخول' },
+      en: { langBtn: 'عربي', back: '← Back', news: 'Notice', ad: 'Official Ad Space', loginNow: 'Enter Platform', f1: 'Live Classes & Whiteboard', f1d: 'Smart whiteboard and live streaming per branch, grade, and section.', f2: 'Proctored Exams (100%)', f2d: 'Electronic & manual exams across 2 semesters fixed at 100% total.', soc: 'Contact Academy', login: 'Platform Login', user: 'Username', pass: 'Password (or Temp)', btn: 'Login' }
+    };
+
+    function showPage(id) {
+      ['home', 'login', 'change-password', 'dashboard'].forEach(p => document.getElementById('page-' + p).classList.add('hidden'));
+      document.getElementById('page-' + id).classList.remove('hidden');
+      document.getElementById('backBtn').classList.toggle('hidden', id === 'home');
+      document.getElementById('spacer').classList.toggle('hidden', id !== 'home');
+    }
+
+    document.getElementById('langBtn').onclick = function() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const d = dict[lang];
+      this.innerText = d.langBtn;
+      document.getElementById('backBtn').innerText = d.back;
+      document.getElementById('t-news').innerText = d.news;
+      document.getElementById('t-ad').innerText = d.ad;
+      document.getElementById('goLoginBtn').innerText = d.loginNow;
+      document.getElementById('t-f1').innerText = d.f1;
+      document.getElementById('t-f1d').innerText = d.f1d;
+      document.getElementById('t-f2').innerText = d.f2;
+      document.getElementById('t-f2d').innerText = d.f2d;
+      document.getElementById('t-soc').innerText = d.soc;
+      document.getElementById('t-login').innerText = d.login;
+      document.getElementById('t-user').innerText = d.user;
+      document.getElementById('t-pass').innerText = d.pass;
+      document.getElementById('loginBtn').innerText = d.btn;
+    };
+
+    document.getElementById('goLoginBtn').onclick = () => showPage('login');
+    document.getElementById('backBtn').onclick = () => showPage('home');
+    document.getElementById('logoHomeBtn').onclick = () => showPage('home');
+    document.getElementById('logoutBtn').onclick = () => { user = null; showPage('home'); };
+
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+    document.getElementById('installBtn').onclick = () => {
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+      else alert('لتثبيت المنصة كبرنامج مستقل:\nاضغط على النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر "الإضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".');
+    };
+
+    async function api(table, q = '', method = 'GET', body = null) {
+      const opts = { method, headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' } };
+      if (body) opts.body = JSON.stringify(body);
+      const r = await fetch(SB_URL + '/rest/v1/' + table + q, opts);
+      return await r.json();
+    }
+
+    (async function init() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('token')) {
+        showPage('login');
+        document.getElementById('tokenMsg').classList.remove('hidden');
+        if (p.get('user')) document.getElementById('loginUser').value = p.get('user');
+      }
+      try {
+        const s = await api('platform_settings', '?id=eq.1');
+        if (s && s[0]) {
+          settings = s[0];
+          document.getElementById('tickerText').innerText = settings.announcement_ticker;
+          document.getElementById('bannerTitle').innerText = settings.banner_title;
+          document.getElementById('bannerDesc').innerText = settings.banner_subtitle;
+          document.getElementById('fbLink').href = settings.facebook_url;
+          document.getElementById('waLink').href = 'https://wa.me' + settings.whatsapp_number;
+        }
+      } catch (e) {}
+    })();
+
+    document.getElementById('loginForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn'); btn.innerText = '...';
+      const u = encodeURIComponent(document.getElementById('loginUser').value.trim());
+      const p = encodeURIComponent(document.getElementById('loginPass').value.trim());
+      const tok = new URLSearchParams(window.location.search).get('token');
+      let q = '?username=eq.' + u + '&password=eq.' + p + (tok ? '&access_token=eq.' + encodeURIComponent(tok) : '');
+      const res = await api('users', q);
+      btn.innerText = dict[lang].btn;
+      if (!res || !res[0]) { alert('بيانات الدخول غير صحيحة!'); return; }
+      user = res[0];
+      if (user.is_first_login) showPage('change-password'); else loadDash();
+    };
+
+    document.getElementById('changePassForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('newPass1').value, p2 = document.getElementById('newPass2').value;
+      if (p1 !== p2) { alert('كلمتا المرور غير متطابقتين'); return; }
+      await api('users', '?id=eq.' + user.id, 'PATCH', { password: p1, is_first_login: false });
+      user.is_first_login = false; loadDash();
+    };
+
+    async function loadDash() {
+      showPage('dashboard');
+      document.getElementById('dashRole').innerText = user.role === 'super_admin' ? 'مدير المنصة العام' : user.role;
+      document.getElementById('dashName').innerText = 'مرحباً، ' + user.full_name;
+      const sup = user.role === 'super_admin', pm = user.permissions || {};
+      if (sup || pm.manage_users) document.getElementById('tabBtn-users').classList.remove('hidden');
+      if (sup || pm.manage_branches) document.getElementById('tabBtn-branches').classList.remove('hidden');
+      if (sup || pm.manage_finance) document.getElementById('tabBtn-finance').classList.remove('hidden');
+      if (sup || pm.manage_settings) document.getElementById('tabBtn-settings').classList.remove('hidden');
+      if (sup || pm.manage_classes) document.getElementById('addClassBox').classList.remove('hidden');
+      if (sup || pm.create_exams) document.getElementById('createExamBox').classList.remove('hidden');
+      await refreshData();
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = function() {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+        this.classList.add('tab-active');
+        document.getElementById('panel-' + this.dataset.tab).classList.remove('hidden');
+      };
+    });
+
+    async function refreshData() {
+      branches = await api('branches', '?select=*');
+      classes = await api('classes_sections', '?select=*');
+      users = await api('users', '?select=*');
+      const exams = await api('exams', '?select=*');
+      const fins = await api('financial_records', '?select=*');
+      const msgs = await api('internal_messages', '?select=*');
+
+      document.getElementById('branchesList').innerHTML = branches.map(b => `<div class="card"><h4>${b.branch_name}</h4><p style="font-size:12px;">${b.location||''}</p></div>`).join('');
+      const bOpts = branches.map(b => `<option value="${b.id}">${b.branch_name}</option>`).join('');
+      document.getElementById('classBranch').innerHTML = bOpts;
+      document.getElementById('userBranch').innerHTML = bOpts;
+
+      document.getElementById('classesList').innerHTML = classes.map(c => `<div class="card"><span class="badge">${c.stage_name}</span><h4 style="margin:6px 0;">${c.grade_name} - ${c.section_name}</h4><button type="button" onclick="openRoom('https://excalidraw.com{c.whiteboard_room_id},vschoolkey123456789012','السبورة')" class="btn btn-secondary" style="font-size:12px;">🎨 السبورة</button> <button type="button" onclick="openRoom('https://jit.si{c.live_room_id}','البث')" class="btn btn-primary" style="font-size:12px;">🎥 البث</button></div>`).join('');
+      document.getElementById('examClass').innerHTML = classes.map(c => `<option value="${c.id}">${c.grade_name} - ${c.section_name}</option>`).join('');
+
+      document.getElementById('usersTable').innerHTML = users.map(u => `<tr><td>${u.full_name}</td><td>${u.username}</td><td>${u.role}</td><td>${u.is_subscription_active?'نشط':'موقوف'}</td></tr>`).join('');
+      document.getElementById('finStudent').innerHTML = users.filter(u => u.role==='student').map(u => `<option value="${u.id}">${u.full_name}</option>`).join('');
+      document.getElementById('msgTo').innerHTML = users.filter(u => u.id!==user.id).map(u => `<option value="${u.id}">${u.full_name}</option>`).join('');
+
+      document.getElementById('examsList').innerHTML = exams.map(ex => `<div class="card"><span class="badge">الفصل ${ex.semester} (${ex.weight_percentage}%)</span><h4>${ex.title}</h4><p style="font-size:12px;">الدرجة: ${ex.max_score}</p></div>`).join('');
+      document.getElementById('finList').innerHTML = fins.map(f => `<div style="padding:6px; border-bottom:1px solid #eee;">المبلغ: <strong>${f.amount}</strong> - ${f.notes||''}</div>`).join('');
+      document.getElementById('msgList').innerHTML = msgs.map(m => `<div style="padding:8px; background:#F1F5F9; border-radius:8px; margin-bottom:6px;">${m.message_text}</div>`).join('');
+
