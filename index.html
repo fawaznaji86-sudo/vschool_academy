@@ -7,30 +7,83 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>أكاديمية فيرتشوال سكول | V-School</title>
   <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://tailwindcss.com"></script>
   <script src="https://jsdelivr.net"></script>
   <style>
-    body { font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; overflow-x: hidden; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; line-height: 1.6; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
     h1, h2, h3, h4, .brand-title { font-family: 'Cairo', 'Inter', sans-serif; }
-    .ticker-wrap { overflow: hidden; white-space: nowrap; }
-    .ticker-move { display: inline-block; animation: ticker 25s linear infinite; }
-    [dir="ltr"] .ticker-move { animation: ticker-ltr 25s linear infinite; }
+    .hidden { display: none !important; }
+    
+    header { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; box-shadow: 0 2px 6px rgba(15,23,42,0.04); position: sticky; top: 0; z-index: 50; padding: 10px 16px; }
+    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .logo-box { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
+    .logo-box svg { width: 52px; height: 52px; }
+    .brand-title { font-size: 15px; font-weight: 800; color: #1E3A8A; margin-top: 2px; }
+    
+    .btn { cursor: pointer; border: none; border-radius: 10px; font-family: inherit; font-weight: 700; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+    .btn-primary { background: #1E3A8A; color: #FFFFFF; padding: 11px 20px; font-size: 14px; }
+    .btn-primary:hover { background: #172554; }
+    .btn-secondary { background: #0D9488; color: #FFFFFF; padding: 11px 20px; font-size: 14px; }
+    .btn-secondary:hover { background: #0F766E; }
+    .btn-accent { background: #F59E0B; color: #0F172A; padding: 12px 24px; font-size: 15px; box-shadow: 0 4px 10px rgba(245,158,11,0.3); }
+    .btn-outline { background: transparent; border: 1.5px solid #0D9488; color: #0D9488; padding: 6px 12px; font-size: 12px; }
+    .btn-back { background: #F1F5F9; color: #334155; padding: 6px 12px; font-size: 12px; }
+    .btn-danger { background: #FFE4E6; color: #E11D48; padding: 8px 14px; font-size: 13px; }
+    .w-full { width: 100%; }
+
+    main { flex-grow: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 18px 14px; }
+    .card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+    .ticker-bar { background: #1E3A8A; color: #FFFFFF; padding: 8px 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; overflow: hidden; }
+    .ticker-badge { background: #F59E0B; color: #0F172A; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 6px; white-space: nowrap; }
+    .ticker-wrap { overflow: hidden; white-space: nowrap; width: 100%; font-size: 13px; }
+    .ticker-move { display: inline-block; animation: ticker 22s linear infinite; }
+    [dir="ltr"] .ticker-move { animation: ticker-ltr 22s linear infinite; }
     @keyframes ticker { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
     @keyframes ticker-ltr { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-    .tab-active { background-color: #1E3A8A; color: #FFFFFF; }
+
+    .hero-banner { background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #0D9488 100%); color: #FFFFFF; border-radius: 20px; padding: 28px 22px; margin-bottom: 18px; box-shadow: 0 8px 20px rgba(30,58,138,0.18); }
+    .hero-tag { background: rgba(255,255,255,0.2); font-size: 12px; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+    .hero-banner h1 { font-size: 24px; font-weight: 800; margin-bottom: 10px; line-height: 1.35; }
+    .hero-banner p { font-size: 14px; color: #E2E8F0; margin-bottom: 18px; max-width: 600px; }
+
+    .auth-box { max-width: 420px; margin: 16px auto; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-family: inherit; font-size: 14px; background: #FFFFFF; color: #0F172A; }
+    input:focus, select:focus { outline: none; border-color: #1E3A8A; }
+    input[type="checkbox"], input[type="radio"] { width: auto; }
+
+    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; background: #FFFFFF; padding: 10px; border-radius: 14px; border: 1px solid #E2E8F0; margin-bottom: 16px; }
+    .dash-tab { background: #F1F5F9; color: #475569; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
+    .tab-active { background: #1E3A8A !important; color: #FFFFFF !important; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; display: inline-block; }
+    .badge-blue { background: #DBEAFE; color: #1E3A8A; }
+    .badge-teal { background: #CCFBF1; color: #0F766E; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid #E2E8F0; text-align: right; }
+    th { background: #F1F5F9; font-weight: 700; }
+    .social-row { display: flex; gap: 10px; margin-top: 12px; }
+    .btn-fb { background: #2563EB; color: #fff; flex: 1; padding: 10px; font-size: 13px; }
+    .btn-wa { background: #059669; color: #fff; flex: 1; padding: 10px; font-size: 13px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-3 md:px-6 py-2.5 flex items-center justify-between">
-      <button id="backBtn" onclick="goBack()" class="hidden px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs md:text-sm font-bold flex items-center gap-1 transition">
+  <header>
+    <div class="header-inner">
+      <button id="backBtn" onclick="goBack()" class="btn btn-back hidden">
         <span id="backArrow">→</span><span data-i18n="back">رجوع</span>
       </button>
-      <div id="headerSpacer" class="w-16"></div>
+      <div id="headerSpacer" style="width:65px;"></div>
 
-      <div class="flex flex-col items-center text-center cursor-pointer" onclick="navigateTo('home')">
-        <svg xmlns="http://w3.org" viewBox="0 0 240 240" class="w-12 h-12 md:w-14 md:h-14">
+      <div class="logo-box" onclick="navigateTo('home')">
+        <svg xmlns="http://w3.org" viewBox="0 0 240 240">
           <defs>
             <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#1E3A8A" /><stop offset="100%" stop-color="#0D9488" />
@@ -45,100 +98,52 @@
           <circle cx="120" cy="72" r="9" fill="url(#accentGrad)"/>
           <path d="M92 78 Q120 62 148 78" fill="none" stroke="url(#accentGrad)" stroke-width="4" stroke-linecap="round"/>
         </svg>
-        <span id="headerPlatformName" class="brand-title text-sm md:text-base font-extrabold text-[#1E3A8A] mt-0.5">
-          أكاديمية فيرتشوال سكول | V-School
-        </span>
+        <span id="headerPlatformName" class="brand-title">أكاديمية فيرتشوال سكول | V-School</span>
       </div>
 
-      <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg border border-[#0D9488] text-[#0D9488] hover:bg-[#0D9488] hover:text-white text-xs font-bold transition">
+      <button onclick="toggleLanguage()" class="btn btn-outline">
         <span id="langBtnLabel">English</span>
       </button>
     </div>
   </header>
 
-  <main class="flex-grow max-w-7xl w-full mx-auto px-3 md:px-6 py-5">
-    <section id="page-home" class="space-y-5">
-      <div class="bg-[#1E3A8A] text-white py-2 px-3 rounded-xl shadow-sm flex items-center gap-3">
-        <span class="bg-[#F59E0B] text-slate-900 text-xs font-bold px-2.5 py-1 rounded-md shrink-0" data-i18n="newsTag">إعلان</span>
-        <div class="ticker-wrap w-full text-xs md:text-sm font-medium">
+  <main>
+    <section id="page-home">
+      <div class="ticker-bar">
+        <span class="ticker-badge" data-i18n="newsTag">إعلان</span>
+        <div class="ticker-wrap">
           <div id="homeTickerText" class="ticker-move">مرحباً بكم في أكاديمية فيرتشوال سكول - التسجيل متاح الآن للفصلين الدراسيين في جميع الفروع.</div>
         </div>
       </div>
 
-      <div class="bg-gradient-to-l from-[#1E3A8A] via-[#1D4ED8] to-[#0D9488] rounded-2xl p-6 md:p-10 text-white shadow-md">
-        <div class="max-w-2xl space-y-3">
-          <span class="inline-block bg-white/20 text-xs font-semibold px-3 py-1 rounded-full" data-i18n="adArea">مساحة إعلانية رسمية</span>
-          <h1 id="homeBannerTitle" class="text-2xl md:text-4xl font-extrabold leading-snug">مدرسة حقيقية متكاملة بين يديك.. أينما كنت</h1>
-          <p id="homeBannerDesc" class="text-slate-100 text-sm md:text-base leading-relaxed">فصول تفاعلية مباشرة، سبورة ذكية لكل شعبة، واختبارات مراقبة باحترافية عالية.</p>
-          <div class="pt-3">
-            <button onclick="navigateTo('login')" class="bg-[#F59E0B] hover:bg-amber-500 text-slate-900 font-bold px-6 py-3 rounded-xl shadow transition text-sm md:text-base" data-i18n="loginNow">دخول المنصة</button>
-          </div>
-        </div>
+      <div class="hero-banner">
+        <span class="hero-tag" data-i18n="adArea">مساحة إعلانية رسمية</span>
+        <h1 id="homeBannerTitle">مدرسة حقيقية متكاملة بين يديك.. أينما كنت</h1>
+        <p id="homeBannerDesc">فصول تفاعلية مباشرة، سبورة ذكية لكل شعبة، واختبارات مراقبة باحترافية عالية.</p>
+        <button onclick="navigateTo('login')" class="btn btn-accent" data-i18n="loginNow">دخول المنصة</button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="font-bold text-[#1E3A8A] text-base mb-1" data-i18n="f1Title">فصول وسبورة تفاعلية</h3>
-          <p class="text-slate-600 text-xs md:text-sm" data-i18n="f1Desc">سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="color:#1E3A8A; margin-bottom:6px;" data-i18n="f1Title">فصول وسبورة تفاعلية</h3>
+          <p style="font-size:13px; color:#475569;" data-i18n="f1Desc">سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.</p>
         </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="font-bold text-[#0D9488] text-base mb-1" data-i18n="f2Title">اختبارات مراقبة (100%)</h3>
-          <p class="text-slate-600 text-xs md:text-sm" data-i18n="f2Desc">نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.</p>
+        <div class="card">
+          <h3 style="color:#0D9488; margin-bottom:6px;" data-i18n="f2Title">اختبارات مراقبة (100%)</h3>
+          <p style="font-size:13px; color:#475569;" data-i18n="f2Desc">نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.</p>
         </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-          <div>
-            <h3 class="font-bold text-slate-800 text-base mb-1" data-i18n="socialTitle">تواصل مع الأكاديمية</h3>
-            <p class="text-slate-600 text-xs mb-3" data-i18n="socialDesc">للاستفسار عن الفروع أو الحصول على رابط الدخول الخاص بك:</p>
-          </div>
-          <div class="flex gap-2">
-            <a id="homeFbLink" href="https://facebook.com" target="_blank" class="flex-1 text-center bg-blue-600 text-white text-xs font-bold py-2.5 rounded-lg">Facebook</a>
-            <a id="homeWaLink" href="https://wa.me" target="_blank" class="flex-1 text-center bg-emerald-600 text-white text-xs font-bold py-2.5 rounded-lg">WhatsApp</a>
+        <div class="card">
+          <h3 style="margin-bottom:6px;" data-i18n="socialTitle">تواصل مع الأكاديمية</h3>
+          <p style="font-size:13px; color:#475569;" data-i18n="socialDesc">للاستفسار عن الفروع أو الحصول على رابط الدخول الخاص بك:</p>
+          <div class="social-row">
+            <a id="homeFbLink" href="https://facebook.com" target="_blank" class="btn btn-fb">Facebook</a>
+            <a id="homeWaLink" href="https://wa.me" target="_blank" class="btn btn-wa">WhatsApp</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="page-login" class="hidden max-w-md mx-auto bg-white p-6 md:p-8 rounded-2xl shadow-md border border-slate-200 mt-4">
-      <div class="text-center mb-6">
-        <h2 class="text-xl font-extrabold text-[#1E3A8A]" data-i18n="loginTitle">تسجيل الدخول للمنصة</h2>
-        <p id="tokenBadge" class="hidden text-xs text-[#0D9488] font-bold mt-1 bg-teal-50 py-1 px-2 rounded-lg" data-i18n="tokenAuto">✓ تم التعرف على رابطك الخاص تلقائياً</p>
-      </div>
-      <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="userLabel">اسم المستخدم</label>
-          <input type="text" id="loginUser" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
-        </div>
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="passLabel">كلمة المرور (أو المؤقتة)</label>
-          <input type="password" id="loginPass" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
-        </div>
-        <button type="submit" class="w-full bg-[#1E3A8A] text-white font-bold py-3 rounded-xl" data-i18n="enterBtn">تسجيل الدخول</button>
-      </form>
-    </section>
-
-    <section id="page-change-password" class="hidden max-w-md mx-auto bg-white p-6 md:p-8 rounded-2xl shadow-md border border-amber-300 mt-4">
-      <div class="text-center mb-6">
-        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full" data-i18n="mandatoryTag">إجراء أمني إجباري</span>
-        <h2 class="text-xl font-extrabold text-slate-800 mt-2" data-i18n="newPassHeading">تعيين كلمة مرور جديدة</h2>
-        <p class="text-xs text-slate-500 mt-1" data-i18n="newPassSub">يجب تغيير كلمة المرور المؤقتة وتأكيدها للدخول إلى صفحتك الخاصة.</p>
-      </div>
-      <form onsubmit="handleChangePassword(event)" class="space-y-4">
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="newPassInput">كلمة المرور الجديدة</label>
-          <input type="password" id="newPass1" minlength="6" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
-        </div>
-        <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="confirmPassInput">تأكيد كلمة المرور الجديدة</label>
-          <input type="password" id="newPass2" minlength="6" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
-        </div>
-        <button type="submit" class="w-full bg-[#0D9488] text-white font-bold py-3 rounded-xl" data-i18n="savePassBtn">حفظ والدخول لصفحتي</button>
-      </form>
-    </section>
-
-    <section id="page-dashboard" class="hidden space-y-5">
-      <div class="bg-white p-4 md:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap justify-between items-center gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="dashRoleBadge" class="bg-blue-100 text-[#1E3A8A] text-xs font-bold px-3 py-1 rounded-full"></span>
-            <span id="dashBranchBadge" class="bg-teal-50 text-[#0D9488] text-xs font-bold px-3 py-1 rounded-full"></span>
-          </div>
+    <section id="page-login" class="hidden auth-box">
+      <div class="card">
+        <div style="text-align:center; margin-bottom:18px;">
+          <h2 style="color:#1E3A8A;" data-i18n="loginTitle">تسجيل الدخول للمنصة</h2>
