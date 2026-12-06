@@ -1,296 +1,112 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1E3A8A" />
-  <title>أكاديمية فيرتشوال سكول | V-School</title>
-  <link rel="manifest" href="./manifest.json" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif; background: #F8FAFC; color: #0F172A; line-height: 1.6; }
-    .hidden { display: none !important; }
-    header { background: #fff; border-bottom: 1px solid #E2E8F0; padding: 10px 16px; position: sticky; top: 0; z-index: 50; }
-    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .logo-box { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-    .brand-title { font-size: 15px; font-weight: 800; color: #1E3A8A; }
-    .btn { cursor: pointer; border: none; border-radius: 10px; font-weight: 700; padding: 10px 18px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
-    .btn-primary { background: #1E3A8A; color: #fff; }
-    .btn-secondary { background: #0D9488; color: #fff; }
-    .btn-accent { background: #F59E0B; color: #0F172A; }
-    .btn-outline { background: transparent; border: 1.5px solid #0D9488; color: #0D9488; padding: 6px 12px; font-size: 12px; }
-    .btn-back { background: #F1F5F9; color: #334155; padding: 6px 12px; font-size: 12px; }
-    .btn-danger { background: #FFE4E6; color: #E11D48; padding: 8px 14px; font-size: 13px; }
-    .w-full { width: 100%; }
-    main { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-    .ticker-bar { background: #1E3A8A; color: #fff; padding: 8px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; overflow: hidden; }
-    .ticker-badge { background: #F59E0B; color: #0F172A; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
-    .hero { background: linear-gradient(135deg, #1E3A8A, #0D9488); color: #fff; border-radius: 18px; padding: 26px 20px; margin-bottom: 16px; }
-    .hero h1 { font-size: 22px; margin: 8px 0; }
-    .hero p { font-size: 14px; opacity: 0.95; margin-bottom: 16px; }
-    .auth-box { max-width: 400px; margin: 16px auto; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
-    input, select { width: 100%; padding: 10px; border: 1.5px solid #CBD5E1; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
-    input[type="checkbox"], input[type="radio"] { width: auto; margin: 0; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .tab { background: #E2E8F0; color: #334155; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
-    .tab-active { background: #1E3A8A; color: #fff; }
-    .badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #DBEAFE; color: #1E3A8A; display: inline-block; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px; border-bottom: 1px solid #E2E8F0; text-align: right; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E3A8A"><title>أكاديمية فيرتشوال سكول | V-School</title>
+<link rel="manifest" href="./manifest.json">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,Tahoma,Arial,sans-serif;background:#F8FAFC;color:#0F172A;line-height:1.6}
+.hidden{display:none!important}header{background:#fff;border-bottom:1px solid #E2E8F0;padding:12px 16px;position:sticky;top:0;z-index:50}
+.h-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;font-weight:800;color:#1E3A8A;font-size:21px;line-height:1.3}
+.logo span{margin-top:6px}
+.btn{cursor:pointer;border:none;border-radius:10px;font-weight:700;padding:10px 16px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+.b-pri{background:#1E3A8A;color:#fff}.b-sec{background:#0D9488;color:#fff}.b-acc{background:#F59E0B;color:#0F172A}
+.b-out{background:transparent;border:1.5px solid #0D9488;color:#0D9488;padding:6px 12px;font-size:12px;shrink:0}
+.b-bak{background:#F1F5F9;color:#334155;padding:6px 12px;font-size:12px}.b-del{background:#FFE4E6;color:#E11D48;padding:8px 14px;font-size:13px}
+.w100{width:100%}main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.t-bar{background:#1E3A8A;color:#fff;padding:8px 12px;border-radius:10px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.t-bad{background:#F59E0B;color:#0F172A;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#1E3A8A,#0D9488);color:#fff;border-radius:18px;padding:26px 20px;margin-bottom:16px}
+.hero h1{font-size:22px;margin:8px 0}.hero p{font-size:14px;opacity:.95;margin-bottom:16px}
+.box{max-width:400px;margin:16px auto}label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#334155}
+input,select{width:100%;padding:10px;border:1.5px solid #CBD5E1;border-radius:10px;margin-bottom:12px;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tab{background:#E2E8F0;color:#334155;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:700;border:none;cursor:pointer}
+.tab.act{background:#1E3A8A;color:#fff}.bdg{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#DBEAFE;color:#1E3A8A;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #E2E8F0;text-align:right}
+</style>
 </head>
 <body>
+<header><div class="h-in">
+  <button type="button" id="bakBtn" onclick="go('home')" class="btn b-bak hidden">→ رجوع</button>
+  <div id="spc" style="width:55px"></div>
+  <div class="logo" onclick="go('home')">
+    <svg viewBox="0 0 240 240" width="80" height="80"><rect x="16" y="16" width="208" height="208" rx="48" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="4"/><path d="M120 38 L184 62 V116 C184 158 156 188 120 202 C84 188 56 158 56 116 V62 L120 38 Z" fill="#1E3A8A"/><path d="M82 88 L120 156 L158 88 L142 88 L120 128 L98 88 Z" fill="#FFF"/><circle cx="120" cy="72" r="9" fill="#F59E0B"/></svg>
+    <span id="pTitle">أكاديمية فيرتشوال سكول | V-School</span>
+  </div>
+  <button type="button" id="lngBtn" onclick="togLng()" class="btn b-out">English</button>
+</div></header>
 
-  <header>
-    <div class="header-inner">
-      <button type="button" id="backBtn" class="btn btn-back hidden">→ رجوع</button>
-      <div id="spacer" style="width:60px;"></div>
-      <div class="logo-box" id="logoHomeBtn">
-        <svg viewBox="0 0 240 240" width="48" height="48">
-          <rect x="16" y="16" width="208" height="208" rx="48" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="4"/>
-          <path d="M120 38 L184 62 V116 C184 158 156 188 120 202 C84 188 56 158 56 116 V62 L120 38 Z" fill="#1E3A8A"/>
-          <path d="M82 88 L120 156 L158 88 L142 88 L120 128 L98 88 Z" fill="#FFFFFF"/>
-          <circle cx="120" cy="72" r="9" fill="#F59E0B"/>
-        </svg>
-        <span id="platformTitle" class="brand-title">أكاديمية فيرتشوال سكول | V-School</span>
+<main>
+  <section id="pg-home">
+    <div class="t-bar"><span class="t-bad" id="t-nws">إعلان</span><marquee id="tkr" style="font-size:13px">مرحباً بكم في أكاديمية فيرتشوال سكول - التسجيل متاح الآن للفصلين الدراسيين.</marquee></div>
+    <div class="hero">
+      <span style="background:rgba(255,255,255,.2);padding:3px 10px;border-radius:12px;font-size:12px" id="t-ad">مساحة إعلانية رسمية</span>
+      <h1 id="bTtl">مدرسة حقيقية متكاملة بين يديك.. أينما كنت</h1>
+      <p id="bDsc">فصول تفاعلية مباشرة، سبورة ذكية لكل شعبة، واختبارات مراقبة باحترافية عالية.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button type="button" id="t-ent" onclick="go('login')" class="btn b-acc">دخول المنصة</button>
+        <button type="button" id="t-ins" onclick="instApp()" class="btn" style="background:rgba(255,255,255,.25);color:#fff">📲 تثبيت كبرنامج</button>
       </div>
-      <button type="button" id="langBtn" class="btn btn-outline">English</button>
     </div>
-  </header>
+    <div class="grid">
+      <div class="card"><h3 style="color:#1E3A8A" id="t-f1">فصول وسبورة تفاعلية</h3><p style="font-size:13px;color:#475569" id="t-f1d">سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.</p></div>
+      <div class="card"><h3 style="color:#0D9488" id="t-f2">اختبارات مراقبة (100%)</h3><p style="font-size:13px;color:#475569" id="t-f2d">نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.</p></div>
+      <div class="card"><h3 id="t-soc">تواصل مع الأكاديمية</h3><div style="display:flex;gap:8px;margin-top:10px"><a id="fbL" href="https://facebook.com" target="_blank" class="btn" style="background:#2563EB;color:#fff;flex:1">Facebook</a><a id="waL" href="https://wa.me" target="_blank" class="btn" style="background:#059669;color:#fff;flex:1">WhatsApp</a></div></div>
+    </div>
+  </section>
 
-  <main>
-    <section id="page-home">
-      <div class="ticker-bar">
-        <span class="ticker-badge" id="t-news">إعلان</span>
-        <marquee id="tickerText" style="font-size:13px;">مرحباً بكم في أكاديمية فيرتشوال سكول - التسجيل متاح الآن للفصلين الدراسيين في جميع الفروع.</marquee>
+  <section id="pg-login" class="hidden box"><div class="card">
+    <h2 style="color:#1E3A8A;text-align:center;margin-bottom:14px" id="t-lgn">تسجيل الدخول للمنصة</h2>
+    <p id="tokMsg" class="hidden bdg" style="margin-bottom:10px">✓ تم التعرف على رابطك الخاص</p>
+    <form onsubmit="doLogin(event)">
+      <label id="t-usr">اسم المستخدم</label><input type="text" id="lUsr" required>
+      <label id="t-pas">كلمة المرور (أو المؤقتة)</label><input type="password" id="lPas" required>
+      <button type="submit" id="lBtn" class="btn b-pri w100">تسجيل الدخول</button>
+    </form>
+  </div></section>
+
+  <section id="pg-pass" class="hidden box"><div class="card" style="border:2px solid #F59E0B">
+    <h2 style="text-align:center;margin-bottom:10px">تعيين كلمة مرور جديدة</h2>
+    <form onsubmit="doPass(event)">
+      <label>كلمة المرور الجديدة</label><input type="password" id="np1" minlength="6" required>
+      <label>تأكيد كلمة المرور الجديدة</label><input type="password" id="np2" minlength="6" required>
+      <button type="submit" class="btn b-sec w100">حفظ والدخول</button>
+    </form>
+  </div></section>
+
+  <section id="pg-dash" class="hidden">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div><span id="dRole" class="bdg"></span><h2 id="dName" style="font-size:18px;margin-top:6px"></h2></div>
+      <button type="button" onclick="usr=null;go('home')" class="btn b-del">تسجيل الخروج</button>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab act" onclick="swTab('cls',this)">الفصول والسبورة</button>
+      <button type="button" class="tab" onclick="swTab('exm',this)">الاختبارات (100%)</button>
+      <button type="button" class="tab" onclick="swTab('msg',this)">التواصل</button>
+      <button type="button" class="tab hidden" id="tb-usr" onclick="swTab('usr',this)">المستخدمون والروابط</button>
+      <button type="button" class="tab hidden" id="tb-brn" onclick="swTab('brn',this)">الفروع</button>
+      <button type="button" class="tab hidden" id="tb-fin" onclick="swTab('fin',this)">المالية</button>
+      <button type="button" class="tab hidden" id="tb-set" onclick="swTab('set',this)">الإعدادات</button>
+    </div>
+
+    <div id="pn-cls" class="pnl">
+      <div id="addCls" class="hidden card"><h3 style="margin-bottom:10px;color:#1E3A8A">إضافة صف / شعبة</h3>
+        <form onsubmit="mkCls(event)" class="grid"><select id="cBrn" required></select><input id="stg" placeholder="المرحلة (الثانوية)" required><input id="grd" placeholder="الصف (الأول الثانوي)" required><input id="sec" placeholder="الشعبة (أ)" required><input id="drv" placeholder="رابط Google Drive"><button class="btn b-sec">إنشاء القاعة</button></form>
       </div>
-      <div class="hero">
-        <span style="background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:12px; font-size:12px;" id="t-ad">مساحة إعلانية رسمية</span>
-        <h1 id="bannerTitle">مدرسة حقيقية متكاملة بين يديك.. أينما كنت</h1>
-        <p id="bannerDesc">فصول تفاعلية مباشرة، سبورة ذكية لكل شعبة، واختبارات مراقبة باحترافية عالية.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button type="button" id="goLoginBtn" class="btn btn-accent">دخول المنصة</button>
-          <button type="button" id="installBtn" class="btn" style="background:rgba(255,255,255,0.25); color:#fff;">📲 تثبيت كبرنامج</button>
-        </div>
+      <div id="clsLst" class="grid"></div>
+      <div id="rmBox" class="hidden card" style="border:2px solid #0D9488"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong id="rmTtl"></strong><button type="button" onclick="document.getElementById('rmBox').classList.add('hidden');document.getElementById('rmFrm').src=''" class="btn b-del">إغلاق ✕</button></div><iframe id="rmFrm" allow="camera;microphone;fullscreen;display-capture" style="width:100%;height:450px;border:0;border-radius:10px"></iframe></div>
+    </div>
+
+    <div id="pn-exm" class="pnl hidden">
+      <div id="addExm" class="hidden card"><h3 style="margin-bottom:10px;color:#1E3A8A">إعداد اختبار جديد</h3>
+        <form onsubmit="mkExm(event)" class="grid"><input id="eTtl" placeholder="عنوان الاختبار" required><select id="eCls" required></select><select id="eSem"><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option></select><select id="eTyp"><option value="electronic">إلكتروني</option><option value="manual">يدوي</option></select><input type="number" id="eMax" placeholder="الدرجة (50)" required><input type="number" id="eWgt" placeholder="النسبة % (50)" required><input id="qTxt" placeholder="سؤال (اختياري)"><input id="qO1" placeholder="الخيار الصحيح"><input id="qO2" placeholder="الخيار الثاني"><button class="btn b-pri">اعتماد الاختبار</button></form>
       </div>
-      <div class="grid">
-        <div class="card"><h3 style="color:#1E3A8A;" id="t-f1">فصول وسبورة تفاعلية</h3><p style="font-size:13px; color:#475569;" id="t-f1d">سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.</p></div>
-        <div class="card"><h3 style="color:#0D9488;" id="t-f2">اختبارات مراقبة (100%)</h3><p style="font-size:13px; color:#475569;" id="t-f2d">نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.</p></div>
-        <div class="card">
-          <h3 id="t-soc">تواصل مع الأكاديمية</h3>
-          <div style="display:flex; gap:8px; margin-top:10px;">
-            <a id="fbLink" href="https://facebook.com" target="_blank" class="btn" style="background:#2563EB; color:#fff; flex:1;">Facebook</a>
-            <a id="waLink" href="https://wa.me" target="_blank" class="btn" style="background:#059669; color:#fff; flex:1;">WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div id="exmLst" class="grid"></div>
+    </div>
 
-    <section id="page-login" class="hidden auth-box">
-      <div class="card">
-        <h2 style="color:#1E3A8A; text-align:center; margin-bottom:14px;" id="t-login">تسجيل الدخول للمنصة</h2>
-        <p id="tokenMsg" class="hidden badge" style="margin-bottom:10px;">✓ تم التعرف على رابطك الخاص</p>
-        <form id="loginForm">
-          <label id="t-user">اسم المستخدم</label>
-          <input type="text" id="loginUser" required />
-          <label id="t-pass">كلمة المرور (أو المؤقتة)</label>
-          <input type="password" id="loginPass" required />
-          <button type="submit" id="loginBtn" class="btn btn-primary w-full">تسجيل الدخول</button>
-        </form>
-      </div>
-    </section>
-
-    <section id="page-change-password" class="hidden auth-box">
-      <div class="card" style="border:2px solid #F59E0B;">
-        <h2 style="text-align:center; margin-bottom:10px;">تعيين كلمة مرور جديدة</h2>
-        <p style="font-size:12px; color:#64748B; text-align:center; margin-bottom:14px;">يجب تغيير كلمة المرور المؤقتة للدخول إلى لوحة التحكم.</p>
-        <form id="changePassForm">
-          <label>كلمة المرور الجديدة</label>
-          <input type="password" id="newPass1" minlength="6" required />
-          <label>تأكيد كلمة المرور الجديدة</label>
-          <input type="password" id="newPass2" minlength="6" required />
-          <button type="submit" class="btn btn-secondary w-full">حفظ والدخول</button>
-        </form>
-      </div>
-    </section>
-
-    <section id="page-dashboard" class="hidden">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div>
-          <span id="dashRole" class="badge"></span>
-          <h2 id="dashName" style="font-size:18px; margin-top:6px;"></h2>
-        </div>
-        <button type="button" id="logoutBtn" class="btn btn-danger">تسجيل الخروج</button>
-      </div>
-      <div class="tabs">
-        <button type="button" class="tab tab-active" data-tab="classes">الفصول والسبورة</button>
-        <button type="button" class="tab" data-tab="exams">الاختبارات (100%)</button>
-        <button type="button" class="tab" data-tab="messages">التواصل</button>
-        <button type="button" class="tab hidden" id="tabBtn-users" data-tab="users">المستخدمون والروابط</button>
-        <button type="button" class="tab hidden" id="tabBtn-branches" data-tab="branches">الفروع</button>
-        <button type="button" class="tab hidden" id="tabBtn-finance" data-tab="finance">المالية</button>
-        <button type="button" class="tab hidden" id="tabBtn-settings" data-tab="settings">الإعدادات</button>
-      </div>
-
-      <div id="panel-classes" class="panel">
-        <div id="addClassBox" class="hidden card">
-          <h3 style="margin-bottom:10px; color:#1E3A8A;">إضافة صف / شعبة</h3>
-          <form id="classForm" class="grid">
-            <select id="classBranch" required></select>
-            <input type="text" id="stageName" placeholder="المرحلة (الثانوية)" required />
-            <input type="text" id="gradeName" placeholder="الصف (الأول الثانوي)" required />
-            <input type="text" id="sectionName" placeholder="الشعبة (أ)" required />
-            <input type="url" id="driveUrl" placeholder="رابط Google Drive" />
-            <button type="submit" class="btn btn-secondary">إنشاء القاعة</button>
-          </form>
-        </div>
-        <div id="classesList" class="grid"></div>
-        <div id="roomBox" class="hidden card" style="border:2px solid #0D9488;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-  <script>
-    const SB_URL = 'https://supabase.co';
-    const SB_KEY = 'sb_publishable_jq8XwNw273J0eCw1ko36GQ_26TvW0sI';
-    let lang = 'ar', user = null, settings = null, branches = [], classes = [], users = [], lastCred = '', deferredPrompt = null;
-
-    const dict = {
-      ar: { langBtn: 'English', back: '→ رجوع', news: 'إعلان', ad: 'مساحة إعلانية رسمية', loginNow: 'دخول المنصة', f1: 'فصول وسبورة تفاعلية', f1d: 'سبورة ذكية وبث مباشر مخصص لكل فرع وصف وشعبة بصلاحيات كاملة.', f2: 'اختبارات مراقبة (100%)', f2d: 'نظام اختبارات إلكترونية ويدوية لفصلين دراسيين بمجموع نهائي ثابت 100%.', soc: 'تواصل مع الأكاديمية', login: 'تسجيل الدخول للمنصة', user: 'اسم المستخدم', pass: 'كلمة المرور (أو المؤقتة)', btn: 'تسجيل الدخول' },
-      en: { langBtn: 'عربي', back: '← Back', news: 'Notice', ad: 'Official Ad Space', loginNow: 'Enter Platform', f1: 'Live Classes & Whiteboard', f1d: 'Smart whiteboard and live streaming per branch, grade, and section.', f2: 'Proctored Exams (100%)', f2d: 'Electronic & manual exams across 2 semesters fixed at 100% total.', soc: 'Contact Academy', login: 'Platform Login', user: 'Username', pass: 'Password (or Temp)', btn: 'Login' }
-    };
-
-    function showPage(id) {
-      ['home', 'login', 'change-password', 'dashboard'].forEach(p => document.getElementById('page-' + p).classList.add('hidden'));
-      document.getElementById('page-' + id).classList.remove('hidden');
-      document.getElementById('backBtn').classList.toggle('hidden', id === 'home');
-      document.getElementById('spacer').classList.toggle('hidden', id !== 'home');
-    }
-
-    document.getElementById('langBtn').onclick = function() {
-      lang = lang === 'ar' ? 'en' : 'ar';
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      const d = dict[lang];
-      this.innerText = d.langBtn;
-      document.getElementById('backBtn').innerText = d.back;
-      document.getElementById('t-news').innerText = d.news;
-      document.getElementById('t-ad').innerText = d.ad;
-      document.getElementById('goLoginBtn').innerText = d.loginNow;
-      document.getElementById('t-f1').innerText = d.f1;
-      document.getElementById('t-f1d').innerText = d.f1d;
-      document.getElementById('t-f2').innerText = d.f2;
-      document.getElementById('t-f2d').innerText = d.f2d;
-      document.getElementById('t-soc').innerText = d.soc;
-      document.getElementById('t-login').innerText = d.login;
-      document.getElementById('t-user').innerText = d.user;
-      document.getElementById('t-pass').innerText = d.pass;
-      document.getElementById('loginBtn').innerText = d.btn;
-    };
-
-    document.getElementById('goLoginBtn').onclick = () => showPage('login');
-    document.getElementById('backBtn').onclick = () => showPage('home');
-    document.getElementById('logoHomeBtn').onclick = () => showPage('home');
-    document.getElementById('logoutBtn').onclick = () => { user = null; showPage('home'); };
-
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
-    document.getElementById('installBtn').onclick = () => {
-      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-      else alert('لتثبيت المنصة كبرنامج مستقل:\nاضغط على النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر "الإضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".');
-    };
-
-    async function api(table, q = '', method = 'GET', body = null) {
-      const opts = { method, headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' } };
-      if (body) opts.body = JSON.stringify(body);
-      const r = await fetch(SB_URL + '/rest/v1/' + table + q, opts);
-      return await r.json();
-    }
-
-    (async function init() {
-      const p = new URLSearchParams(window.location.search);
-      if (p.get('token')) {
-        showPage('login');
-        document.getElementById('tokenMsg').classList.remove('hidden');
-        if (p.get('user')) document.getElementById('loginUser').value = p.get('user');
-      }
-      try {
-        const s = await api('platform_settings', '?id=eq.1');
-        if (s && s[0]) {
-          settings = s[0];
-          document.getElementById('tickerText').innerText = settings.announcement_ticker;
-          document.getElementById('bannerTitle').innerText = settings.banner_title;
-          document.getElementById('bannerDesc').innerText = settings.banner_subtitle;
-          document.getElementById('fbLink').href = settings.facebook_url;
-          document.getElementById('waLink').href = 'https://wa.me' + settings.whatsapp_number;
-        }
-      } catch (e) {}
-    })();
-
-    document.getElementById('loginForm').onsubmit = async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('loginBtn'); btn.innerText = '...';
-      const u = encodeURIComponent(document.getElementById('loginUser').value.trim());
-      const p = encodeURIComponent(document.getElementById('loginPass').value.trim());
-      const tok = new URLSearchParams(window.location.search).get('token');
-      let q = '?username=eq.' + u + '&password=eq.' + p + (tok ? '&access_token=eq.' + encodeURIComponent(tok) : '');
-      const res = await api('users', q);
-      btn.innerText = dict[lang].btn;
-      if (!res || !res[0]) { alert('بيانات الدخول غير صحيحة!'); return; }
-      user = res[0];
-      if (user.is_first_login) showPage('change-password'); else loadDash();
-    };
-
-    document.getElementById('changePassForm').onsubmit = async function(e) {
-      e.preventDefault();
-      const p1 = document.getElementById('newPass1').value, p2 = document.getElementById('newPass2').value;
-      if (p1 !== p2) { alert('كلمتا المرور غير متطابقتين'); return; }
-      await api('users', '?id=eq.' + user.id, 'PATCH', { password: p1, is_first_login: false });
-      user.is_first_login = false; loadDash();
-    };
-
-    async function loadDash() {
-      showPage('dashboard');
-      document.getElementById('dashRole').innerText = user.role === 'super_admin' ? 'مدير المنصة العام' : user.role;
-      document.getElementById('dashName').innerText = 'مرحباً، ' + user.full_name;
-      const sup = user.role === 'super_admin', pm = user.permissions || {};
-      if (sup || pm.manage_users) document.getElementById('tabBtn-users').classList.remove('hidden');
-      if (sup || pm.manage_branches) document.getElementById('tabBtn-branches').classList.remove('hidden');
-      if (sup || pm.manage_finance) document.getElementById('tabBtn-finance').classList.remove('hidden');
-      if (sup || pm.manage_settings) document.getElementById('tabBtn-settings').classList.remove('hidden');
-      if (sup || pm.manage_classes) document.getElementById('addClassBox').classList.remove('hidden');
-      if (sup || pm.create_exams) document.getElementById('createExamBox').classList.remove('hidden');
-      await refreshData();
-    }
-
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.onclick = function() {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('tab-active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
-        this.classList.add('tab-active');
-        document.getElementById('panel-' + this.dataset.tab).classList.remove('hidden');
-      };
-    });
-
-    async function refreshData() {
-      branches = await api('branches', '?select=*');
-      classes = await api('classes_sections', '?select=*');
-      users = await api('users', '?select=*');
-      const exams = await api('exams', '?select=*');
-      const fins = await api('financial_records', '?select=*');
-      const msgs = await api('internal_messages', '?select=*');
-
-      document.getElementById('branchesList').innerHTML = branches.map(b => `<div class="card"><h4>${b.branch_name}</h4><p style="font-size:12px;">${b.location||''}</p></div>`).join('');
-      const bOpts = branches.map(b => `<option value="${b.id}">${b.branch_name}</option>`).join('');
-      document.getElementById('classBranch').innerHTML = bOpts;
-      document.getElementById('userBranch').innerHTML = bOpts;
-
-      document.getElementById('classesList').innerHTML = classes.map(c => `<div class="card"><span class="badge">${c.stage_name}</span><h4 style="margin:6px 0;">${c.grade_name} - ${c.section_name}</h4><button type="button" onclick="openRoom('https://excalidraw.com{c.whiteboard_room_id},vschoolkey123456789012','السبورة')" class="btn btn-secondary" style="font-size:12px;">🎨 السبورة</button> <button type="button" onclick="openRoom('https://jit.si{c.live_room_id}','البث')" class="btn btn-primary" style="font-size:12px;">🎥 البث</button></div>`).join('');
-      document.getElementById('examClass').innerHTML = classes.map(c => `<option value="${c.id}">${c.grade_name} - ${c.section_name}</option>`).join('');
-
-      document.getElementById('usersTable').innerHTML = users.map(u => `<tr><td>${u.full_name}</td><td>${u.username}</td><td>${u.role}</td><td>${u.is_subscription_active?'نشط':'موقوف'}</td></tr>`).join('');
-      document.getElementById('finStudent').innerHTML = users.filter(u => u.role==='student').map(u => `<option value="${u.id}">${u.full_name}</option>`).join('');
-      document.getElementById('msgTo').innerHTML = users.filter(u => u.id!==user.id).map(u => `<option value="${u.id}">${u.full_name}</option>`).join('');
-
-      document.getElementById('examsList').innerHTML = exams.map(ex => `<div class="card"><span class="badge">الفصل ${ex.semester} (${ex.weight_percentage}%)</span><h4>${ex.title}</h4><p style="font-size:12px;">الدرجة: ${ex.max_score}</p></div>`).join('');
-      document.getElementById('finList').innerHTML = fins.map(f => `<div style="padding:6px; border-bottom:1px solid #eee;">المبلغ: <strong>${f.amount}</strong> - ${f.notes||''}</div>`).join('');
-      document.getElementById('msgList').innerHTML = msgs.map(m => `<div style="padding:8px; background:#F1F5F9; border-radius:8px; margin-bottom:6px;">${m.message_text}</div>`).join('');
-
+    <div id="pn-usr" class="pnl hidden">
+      <div class="card"><h3 style="margin-bottom:10px;color:#1E3A8A">إنشاء مستخدم وتوليد رابط خاص</h3>
