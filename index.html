@@ -126,44 +126,52 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;borde
 </main>
 <footer style="text-align:center;padding:16px;margin-top:20px;border-top:1px solid #E2E8F0;background:#fff;color:#475569;font-size:13px"><strong>أكاديمية فيرتشوال سكول | V-School</strong> — منصة تعليمية متكاملة لإدارة الفصول والاختبارات عن بُعد © 2026</footer>
 <script>
- window.onerror = function(msg, url, line) {
-  alert("خطأ في الكود: " + msg + " - سطر: " + line);
+window.onerror = function(msg, url, line) {
+  alert("تنبيه برمجي: " + msg + " - سطر: " + line);
 };
- 
+
 const U = 'https://awblyhbzwijtsqenallg.supabase.co';
+const K = 'ضع_مفتاح_SUPABASE_هنا'; // أعد وضع مفتاح sb_publishable_... الخاص بك هنا
 
-let lng='ar',usr=null,set=null,brns=[],clss=[],usrs=[],lCrd='',defP=null;
-function go(id){['home','login','pass','dash'].forEach(p=>document.getElementById('pg-'+p).classList.add('hidden'));document.getElementById('pg-'+id).classList.remove('hidden');document.getElementById('bakBtn').classList.toggle('hidden',id==='home');document.getElementById('spc').classList.toggle('hidden',id!=='home');}
-function togLng(){lng=lng==='ar'?'en':'ar';document.documentElement.dir=lng==='ar'?'rtl':'ltr';document.getElementById('lngBtn').innerText=lng==='ar'?'English':'عربي';document.getElementById('t-ent').innerText=lng==='ar'?'دخول المنصة':'Enter Platform';}
+const D = {
+  ar: { lb: 'English', bk: '← رجوع', nw: 'آخر الأخبار', ad: 'إعلان', en: 'دخول المنصة', in: 'تثبيت كبرنامج', f1: 'فصول افتراضية', f1d: 'بث مباشر وسبورة تفاعلية', f2: 'اختبارات ذكية', f2d: 'تقييم مستمر ومتابعة', sc: 'تواصل معنا', lg: 'تسجيل الدخول للمنصة', us: 'اسم المستخدم', ps: 'كلمة المرور (أو المؤقتة)', bt: 'تسجيل الدخول' },
+  en: { lb: 'عربي', bk: 'Back →', nw: 'Latest News', ad: 'Announcement', en: 'Enter Platform', in: 'Install App', f1: 'Virtual Classes', f1d: 'Live stream & whiteboard', f2: 'Smart Exams', f2d: 'Continuous evaluation', sc: 'Contact Us', lg: 'Platform Login', us: 'Username', ps: 'Password (or temporary)', bt: 'Login' }
+};
 
-function togLng(){lng=lng==='ar'?'en':'ar';document.documentElement.dir=lng==='ar'?'rtl':'ltr';const d=D[lng];document.getElementById('lngBtn').innerText=d.lb;document.getElementById('bakBtn').innerText=d.bk;document.getElementById('t-nws').innerText=d.nw;document.getElementById('t-ad').innerText=d.ad;document.getElementById('t-ent').innerText=d.en;document.getElementById('t-ins').innerText=d.in;document.getElementById('t-f1').innerText=d.f1;document.getElementById('t-f1d').innerText=d.f1d;document.getElementById('t-f2').innerText=d.f2;document.getElementById('t-f2d').innerText=d.f2d;document.getElementById('t-soc').innerText=d.sc;document.getElementById('t-lgn').innerText=d.lg;document.getElementById('t-usr').innerText=d.us;document.getElementById('t-pas').innerText=d.ps;document.getElementById('lBtn').innerText=d.bt;}
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();defP=e;});
-function instApp(){if(defP){defP.prompt();defP=null;}else alert('لتثبيت المنصة كبرنامج مستقل:\nاضغط النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر "الإضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".');}
-async function api(t,q='',m='GET',b=null){const o={method:m,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=representation'}};if(b)o.body=JSON.stringify(b);const r=await fetch(U+'/rest/v1/'+t+q,o);return await r.json();}
-(async()=>{const p=new URLSearchParams(location.search);if(p.get('token')){go('login');document.getElementById('tokMsg').classList.remove('hidden');if(p.get('user'))document.getElementById('lUsr').value=p.get('user');}try{const s=await api('platform_settings','?id=eq.1');if(s&&s[0]){set=s[0];document.getElementById('tkr').innerText=set.announcement_ticker;document.getElementById('bTtl').innerText=set.banner_title;document.getElementById('bDsc').innerText=set.banner_subtitle;document.getElementById('fbL').href=set.facebook_url;document.getElementById('waL').href='https://wa.me;}}catch(e){}})();
-async function doLogin(e){e.preventDefault();const b=document.getElementById('lBtn');b.innerText='...';const u=encodeURIComponent(document.getElementById('lUsr').value.trim()),p=encodeURIComponent(document.getElementById('lPas').value.trim()),tk=new URLSearchParams(location.search).get('token');const r=await api('users','?username=eq.'+u+'&password=eq.'+p+(tk?'&access_token=eq.'+encodeURIComponent(tk):''));b.innerText='دخول'.bt;if(!r||!r[0]){alert('بيانات الدخول غير صحيحة!');return;}usr=r[0];if(usr.is_first_login)go('pass');else ldDash();}
-async function doPass(e){e.preventDefault();const p1=document.getElementById('np1').value,p2=document.getElementById('np2').value;if(p1!==p2){alert('كلمتا المرور غير متطابقتين');return;}await api('users','?id=eq.'+usr.id,'PATCH',{password:p1,is_first_login:false});usr.is_first_login=false;ldDash();}
-async function ldDash(){go('dash');document.getElementById('dRole').innerText=usr.role==='super_admin'?'مدير المنصة العام':usr.role;document.getElementById('dName').innerText='مرحباً، '+usr.full_name;const s=usr.role==='super_admin',pm=usr.permissions||{};if(s||pm.manage_users)document.getElementById('tb-usr').classList.remove('hidden');if(s||pm.manage_branches)document.getElementById('tb-brn').classList.remove('hidden');if(s||pm.manage_finance)document.getElementById('tb-fin').classList.remove('hidden');if(s||pm.manage_settings)document.getElementById('tb-set').classList.remove('hidden');if(s||pm.manage_classes)document.getElementById('addCls').classList.remove('hidden');if(s||pm.create_exams)document.getElementById('addExm').classList.remove('hidden');await ref();}
-function swTab(t,el){document.querySelectorAll('.tab').forEach(b=>b.classList.remove('act'));document.querySelectorAll('.pnl').forEach(p=>p.classList.add('hidden'));el.classList.add('act');document.getElementById('pn-'+t).classList.remove('hidden');}
-async function ref(){brns=await api('branches','?select=*');clss=await api('classes_sections','?select=*');usrs=await api('users','?select=*');const exs=await api('exams','?select=*'),fns=await api('financial_records','?select=*'),mgs=await api('internal_messages','?select=*');document.getElementById('brnLst').innerHTML=brns.map(b=>`<div class="card"><h4>${b.branch_name}</h4><p style="font-size:12px">${b.location||''}</p></div>`).join('');const bo=brns.map(b=>`<option value="${b.id}">${b.branch_name}</option>`).join('');document.getElementById('cBrn').innerHTML=bo;document.getElementById('uBrn').innerHTML=bo;document.getElementById('clsLst').innerHTML=clss.map(c=>`<div class="card"><span class="bdg">${c.stage_name}</span><h4 style="margin:6px 0">${c.grade_name} - ${c.section_name}</h4><button type="button" onclick="opRm('https://excalidraw.com{c.whiteboard_room_id},vschoolkey123456789012','السبورة')" class="btn b-sec" style="font-size:12px">🎨 السبورة</button> <button type="button" onclick="opRm('https://jit.si{c.live_room_id}','البث')" class="btn b-pri" style="font-size:12px">🎥 البث</button></div>`).join('');document.getElementById('eCls').innerHTML=clss.map(c=>`<option value="${c.id}">${c.grade_name} - ${c.section_name}</option>`).join('');document.getElementById('usrTbl').innerHTML=usrs.map(u=>`<tr><td>${u.full_name}</td><td>${u.username}</td><td>${u.role}</td><td>${u.is_subscription_active?'نشط':'موقوف'}</td></tr>`).join('');document.getElementById('fStu').innerHTML=usrs.filter(u=>u.role==='student').map(u=>`<option value="${u.id}">${u.full_name}</option>`).join('');document.getElementById('mTo').innerHTML=usrs.filter(u=>u.id!==usr.id).map(u=>`<option value="${u.id}">${u.full_name}</option>`).join('');document.getElementById('exmLst').innerHTML=exs.map(x=>`<div class="card"><span class="bdg">الفصل ${x.semester} (${x.weight_percentage}%)</span><h4>${x.title}</h4><p style="font-size:12px">الدرجة: ${x.max_score}</p></div>`).join('');document.getElementById('finLst').innerHTML=fns.map(f=>`<div style="padding:6px;border-bottom:1px solid #eee">المبلغ: <strong>${f.amount}</strong> - ${f.notes||''}</div>`).join('');document.getElementById('msgLst').innerHTML=mgs.map(m=>`<div style="padding:8px;background:#F1F5F9;border-radius:8px;margin-bottom:6px">${m.message_text}</div>`).join('');if(set){document.getElementById('sAr').value=set.platform_name_ar;document.getElementById('sEn').value=set.platform_name_en;document.getElementById('sTk').value=set.announcement_ticker;document.getElementById('sBt').value=set.banner_title;document.getElementById('sBd').value=set.banner_subtitle;document.getElementById('sWa').value=set.whatsapp_number;}}
-function opRm(u,t){document.getElementById('rmBox').classList.remove('hidden');document.getElementById('rmTtl').innerText=t;document.getElementById('rmFrm').src=u;}
-async function mkBrn(e){e.preventDefault();await api('branches','','POST',{branch_name:document.getElementById('bNm').value,location:document.getElementById('bLc').value});e.target.reset();ref();}
-async function mkCls(e){e.preventDefault();const r=Math.random().toString(36).slice(2,9);await api('classes_sections','','POST',{branch_id:document.getElementById('cBrn').value,stage_name:document.getElementById('stg').value,grade_name:document.getElementById('grd').value,section_name:document.getElementById('sec').value,drive_folder_url:document.getElementById('drv').value,live_room_id:'vs-'+r,whiteboard_room_id:'vb-'+r});e.target.reset();ref();}
-async function mkExm(e){e.preventDefault();const qs=document.getElementById('qTxt').value?[{text:document.getElementById('qTxt').value,options:[document.getElementById('qO1').value,document.getElementById('qO2').value],correct:0}]:[];await api('exams','','POST',{branch_id:usr.branch_id,class_id:document.getElementById('eCls').value,teacher_id:usr.id,title:document.getElementById('eTtl').value,semester:+document.getElementById('eSem').value,exam_type:document.getElementById('eTyp').value,max_score:+document.getElementById('eMax').value,weight_percentage:+document.getElementById('eWgt').value,questions:qs});e.target.reset();alert('تم الحفظ!');ref();}
-async function mkUsr(e){e.preventDefault();const fn=document.getElementById('uFst').value.trim(),fl=document.getElementById('uFul').value.trim(),un=usrs.some(x=>x.username===fn)?fn+'_'+Math.floor(10+Math.random()*89):fn,ps=Math.random().toString(36).slice(-6).toUpperCase(),tk=Math.random().toString(36).slice(2)+Date.now().toString(36);await api('users','','POST',{branch_id:document.getElementById('uBrn').value,first_name:fn,full_name:fl,username:un,password:ps,access_token:tk,role:document.getElementById('uRol').value,is_first_login:true});const lk=location.origin+location.pathname+'?token='+tk+'&user='+encodeURIComponent(un);lCrd=`مرحباً ${fl}، رابط دخولك لأكاديمية V-School:\n${lk}\nالمستخدم: ${un}\nكلمة المرور: ${ps}`;document.getElementById('crdTxt').innerText=lCrd;document.getElementById('crdBox').classList.remove('hidden');e.target.reset();ref();}
-async function mkFin(e){e.preventDefault();const sid=document.getElementById('fStu').value;await api('financial_records','','POST',{branch_id:usr.branch_id,student_id:sid,amount:+document.getElementById('fAmt').value,notes:document.getElementById('fNot').value,recorded_by:usr.id});await api('users','?id=eq.'+sid,'PATCH',{is_subscription_active:true});e.target.reset();alert('تم التفعيل!');ref();}
-async function mkMsg(e){e.preventDefault();await api('internal_messages','','POST',{branch_id:usr.branch_id,sender_id:usr.id,receiver_id:document.getElementById('mTo').value,message_text:document.getElementById('mBdy').value});document.getElementById('mBdy').value='';ref();}
-async function svSet(e){e.preventDefault();await api('platform_settings','?id=eq.1','PATCH',{platform_name_ar:document.getElementById('sAr').value,platform_name_en:document.getElementById('sEn').value,announcement_ticker:document.getElementById('sTk').value,banner_title:document.getElementById('sBt').value,banner_subtitle:document.getElementById('sBd').value,whatsapp_number:document.getElementById('sWa').value});alert('تم الحفظ!');}
-    if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js')
-      .then(reg => console.log('Service Worker Registered'))
-      .catch(err => console.log('Service Worker Error:', err));
+let lng = 'ar', usr = null, set = null, brns = [], clss = [], usrs = [], lCrd = '', defP = null;
+
+function go(id) {
+  ['home', 'login', 'pass', 'dash'].forEach(p => {
+    const el = document.getElementById('pg-' + p);
+    if (el) el.classList.add('hidden');
   });
+  const target = document.getElementById('pg-' + id);
+  if (target) target.classList.remove('hidden');
+  
+  const bak = document.getElementById('bakBtn');
+  if (bak) bak.classList.toggle('hidden', id === 'home');
+  
+  const spc = document.getElementById('spc');
+  if (spc) spc.classList.toggle('hidden', id !== 'home');
 }
 
-let defP;
-window.addEventListener('beforeinstallprompt', (e) => {
+function togLng() {
+  lng = lng === 'ar' ? 'en' : 'ar';
+  document.documentElement.dir = lng === 'ar' ? 'rtl' : 'ltr';
+  const d = D[lng];
+  const map = {
+    'lngBtn': d.lb, 'bakBtn': d.bk, 't-nws': d.nw, 't-ad': d.ad,
+    't-ent': d.en, 't-ins': d.in, 't-f1': d.f1, 't-f1d': d.f1d,
+    't-f2': d.f2, 't-f2d': d.f2d, 't-soc': d.sc, 't-lgn': d.lg,
+    't-usr': d.us, 't-pas': d.ps, 'lBtn': d.bt
+  };
+  for (let id in map) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = map[id];
+  }
+}
+
+window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   defP = e;
 });
@@ -171,17 +179,157 @@ window.addEventListener('beforeinstallprompt', (e) => {
 function instApp() {
   if (defP) {
     defP.prompt();
-    defP.userChoice.then(() => {
-      defP = null;
-    });
+    defP = null;
   } else {
-    alert('التطبيق مثبت بالفعل أو يمكنك تثبيته من قائمة المتصفح (الإضافة إلى الشاشة الرئيسية)');
+    alert('لتثبيت المنصة كبرنامج مستقل:\nاضغط النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر "الإضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".');
   }
 }
-window.onerror = function(msg, url, line) {
-  alert("خطأ برمجي: " + msg + "\nفي السطر رقم: " + line);
-};
-                                                                                                                                                                                                                                                                                        
-</script>
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+async function api(t, q = '', m = 'GET', b = null) {
+  const o = {
+    method: m,
+    headers: {
+      apikey: K,
+      Authorization: 'Bearer ' + K,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation'
+    }
+  };
+  if (b) o.body = JSON.stringify(b);
+  const r = await fetch(U + '/rest/v1/' + t + q, o);
+  return await r.json();
+}
+
+(async () => {
+  const p = new URLSearchParams(location.search);
+  if (p.get('token')) {
+    go('login');
+    const tm = document.getElementById('tokMsg');
+    if (tm) tm.classList.remove('hidden');
+    if (p.get('user')) document.getElementById('lUsr').value = p.get('user');
+  }
+  try {
+    const s = await api('platform_settings', '?id=eq.1');
+    if (s && s[0]) {
+      set = s[0];
+      if (document.getElementById('tkr')) document.getElementById('tkr').innerText = set.announcement_ticker || '';
+      if (document.getElementById('bTtl')) document.getElementById('bTtl').innerText = set.banner_title || '';
+      if (document.getElementById('bDsc')) document.getElementById('bDsc').innerText = set.banner_subtitle || '';
+      if (document.getElementById('fbL')) document.getElementById('fbL').href = set.facebook_url || '#';
+      if (document.getElementById('waL')) document.getElementById('waL').href = 'https://wa.me' + (set.whatsapp_number || '');
+    }
+  } catch (e) {}
+})();
+
+async function doLogin(e) {
+  e.preventDefault();
+  const b = document.getElementById('lBtn');
+  b.innerText = '...';
+  const u = encodeURIComponent(document.getElementById('lUsr').value.trim());
+  const p = encodeURIComponent(document.getElementById('lPas').value.trim());
+  const tk = new URLSearchParams(location.search).get('token');
+  
+  const r = await api('users', '?username=eq.' + u + '&password=eq.' + p + (tk ? '&access_token=eq.' + encodeURIComponent(tk) : ''));
+  b.innerText = D[lng].bt;
+  
+  if (!r || !r[0]) {
+    alert('بيانات الدخول غير صحيحة!');
+    return;
+  }
+  usr = r[0];
+  if (usr.is_first_login) go('pass');
+  else ldDash();
+}
+
+async function doPass(e) {
+  e.preventDefault();
+  const p1 = document.getElementById('np1').value, p2 = document.getElementById('np2').value;
+  if (p1 !== p2) {
+    alert('كلمتا المرور غير متطابقتين');
+    return;
+  }
+  await api('users', '?id=eq.' + usr.id, 'PATCH', { password: p1, is_first_login: false });
+  usr.is_first_login = false;
+  ldDash();
+}
+
+async function ldDash() {
+  go('dash');
+  document.getElementById('dRole').innerText = usr.role === 'super_admin' ? 'مدير المنصة العام' : usr.role;
+  document.getElementById('dName').innerText = 'مرحباً، ' + usr.full_name;
+  const s = usr.role === 'super_admin', pm = usr.permissions || {};
+  if (s || pm.manage_users) document.getElementById('tb-usr').classList.remove('hidden');
+  if (s || pm.manage_branches) document.getElementById('tb-brn').classList.remove('hidden');
+  if (s || pm.manage_finance) document.getElementById('tb-fin').classList.remove('hidden');
+  if (s || pm.manage_settings) document.getElementById('tb-set').classList.remove('hidden');
+  if (s || pm.manage_classes) document.getElementById('addCls').classList.remove('hidden');
+  if (s || pm.create_exams) document.getElementById('addExm').classList.remove('hidden');
+  await ref();
+}
+
+function swTab(t, el) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('act'));
+  document.querySelectorAll('.pnl').forEach(p => p.classList.add('hidden'));
+  el.classList.add('act');
+  document.getElementById('pn-' + t).classList.remove('hidden');
+}
+
+async function ref() {
+  brns = await api('branches', '?select=*');
+  clss = await api('classes_sections', '?select=*');
+  usrs = await api('users', '?select=*');
+  const exs = await api('exams', '?select=*'), fns = await api('financial_records', '?select=*'), mgs = await api('internal_messages', '?select=*');
+  
+  document.getElementById('brnLst').innerHTML = brns.map(b => `<div class="card"><h4>${b.branch_name}</h4><p style="font-size:12px">${b.location || ''}</p></div>`).join('');
+  const bo = brns.map(b => `<option value="${b.id}">${b.branch_name}</option>`).join('');
+  document.getElementById('cBrn').innerHTML = bo;
+  document.getElementById('uBrn').innerHTML = bo;
+  
+  document.getElementById('clsLst').innerHTML = clss.map(c => `<div class="card"><span class="bdg">${c.stage_name}</span><h4 style="margin:6px 0">${c.grade_name} - ${c.section_name}</h4><button type="button" onclick="opRm('https://excalidraw.com{c.whiteboard_room_id},vschoolkey123456789012','السبورة')" class="btn b-sec" style="font-size:12px">🎨 السبورة</button> <button type="button" onclick="opRm('https://jit.si{c.live_room_id}','البث')" class="btn b-pri" style="font-size:12px">🎥 البث</button></div>`).join('');
+  document.getElementById('eCls').innerHTML = clss.map(c => `<option value="${c.id}">${c.grade_name} - ${c.section_name}</option>`).join('');
+  document.getElementById('usrTbl').innerHTML = usrs.map(u => `<tr><td>${u.full_name}</td><td>${u.username}</td><td>${u.role}</td><td>${u.is_subscription_active ? 'نشط' : 'موقوف'}</td></tr>`).join('');
+  document.getElementById('fStu').innerHTML = usrs.filter(u => u.role === 'student').map(u => `<option value="${u.id}">${u.full_name}</option>`).join('');
+  document.getElementById('mTo').innerHTML = usrs.filter(u => u.id !== usr.id).map(u => `<option value="${u.id}">${u.full_name}</option>`).join('');
+  document.getElementById('exmLst').innerHTML = exs.map(x => `<div class="card"><span class="bdg">الفصل ${x.semester} (${x.weight_percentage}%)</span><h4>${x.title}</h4><p style="font-size:12px">الدرجة: ${x.max_score}</p></div>`).join('');
+  document.getElementById('finLst').innerHTML = fns.map(f => `<div style="padding:6px;border-bottom:1px solid #eee">المبلغ: <strong>${f.amount}</strong> - ${f.notes || ''}</div>`).join('');
+  document.getElementById('msgLst').innerHTML = mgs.map(m => `<div style="padding:8px;background:#F1F5F9;border-radius:8px;margin-bottom:6px">${m.message_text}</div>`).join('');
+  
+  if (set) {
+    document.getElementById('sAr').value = set.platform_name_ar || '';
+    document.getElementById('sEn').value = set.platform_name_en || '';
+    document.getElementById('sTk').value = set.announcement_ticker || '';
+    document.getElementById('sBt').value = set.banner_title || '';
+    document.getElementById('sBd').value = set.banner_subtitle || '';
+    document.getElementById('sWa').value = set.whatsapp_number || '';
+  }
+}
+
+function opRm(u, t) {
+  document.getElementById('rmBox').classList.remove('hidden');
+  document.getElementById('rmTtl').innerText = t;
+  document.getElementById('rmFrm').src = u;
+}
+
+async function mkBrn(e) {
+  e.preventDefault();
+  await api('branches', '', 'POST', { branch_name: document.getElementById('bNm').value, location: document.getElementById('bLc').value });
+  e.target.reset();
+  ref();
+}
+
+async function mkCls(e) {
+  e.preventDefault();
+  const r = Math.random().toString(36).slice(2, 9);
+  await api('classes_sections', '', 'POST', { branch_id: document.getElementById('cBrn').value, stage_name: document.getElementById('stg').value, grade_name: document.getElementById('grd').value, section_name: document.getElementById('sec').value, drive_folder_url: document.getElementById('drv').value, live_room_id: 'vs-' + r, whiteboard_room_id: 'vb-' + r });
+  e.target.reset();
+  ref();
+}
+
 </body>
 </html>
