@@ -126,6 +126,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;borde
 </main>
 <footer style="text-align:center;padding:16px;margin-top:20px;border-top:1px solid #E2E8F0;background:#fff;color:#475569;font-size:13px"><strong>أكاديمية فيرتشوال سكول | V-School</strong> — منصة تعليمية متكاملة لإدارة الفصول والاختبارات عن بُعد © 2026</footer>
 <script>
+ window.onerror = function(msg, url, line) {
+  alert("خطأ في الكود: " + msg + " - سطر: " + line);
+};
+ 
 const U = 'https://awblyhbzwijtsqenallg.supabase.co';
 
 let lng='ar',usr=null,set=null,brns=[],clss=[],usrs=[],lCrd='',defP=null;
