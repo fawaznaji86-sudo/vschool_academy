@@ -330,6 +330,74 @@ async function mkCls(e) {
   e.target.reset();
   ref();
 }
+async function mkExm(e) {
+  e.preventDefault();
+  await api('exams', '', 'POST', {
+    class_section_id: document.getElementById('eCls').value,
+    title: document.getElementById('eTtl').value,
+    semester: document.getElementById('eSem').value,
+    weight_percentage: document.getElementById('eWgt').value,
+    max_score: document.getElementById('eMax').value
+  });
+  e.target.reset();
+  ref();
+}
+
+async function mkUsr(e) {
+  e.preventDefault();
+  const tk = 'tk-' + Math.random().toString(36).slice(2, 10);
+  await api('users', '', 'POST', {
+    branch_id: document.getElementById('uBrn').value,
+    full_name: document.getElementById('uNm').value,
+    username: document.getElementById('uUn').value,
+    password: document.getElementById('uPs').value,
+    role: document.getElementById('uRl').value,
+    access_token: tk,
+    is_first_login: true,
+    is_subscription_active: true
+  });
+  e.target.reset();
+  ref();
+}
+
+async function mkFin(e) {
+  e.preventDefault();
+  await api('financial_records', '', 'POST', {
+    student_id: document.getElementById('fStu').value,
+    amount: document.getElementById('fAmt').value,
+    notes: document.getElementById('fNts').value
+  });
+  e.target.reset();
+  ref();
+}
+
+async function mkMsg(e) {
+  e.preventDefault();
+  await api('internal_messages', '', 'POST', {
+    sender_id: usr.id,
+    receiver_id: document.getElementById('mTo').value,
+    message_text: document.getElementById('mTxt').value
+  });
+  e.target.reset();
+  ref();
+}
+
+async function svSet(e) {
+  e.preventDefault();
+  await api('platform_settings', '?id=eq.1', 'PATCH', {
+    platform_name_ar: document.getElementById('sAr').value,
+    platform_name_en: document.getElementById('sEn').value,
+    announcement_ticker: document.getElementById('sTk').value,
+    banner_title: document.getElementById('sBt').value,
+    banner_subtitle: document.getElementById('sBd').value,
+    whatsapp_number: document.getElementById('sWa').value
+  });
+  alert('تم حفظ الإعدادات بنجاح!');
+  ref();
+}
+</script>
+</body>
+</html>
 
 </body>
 </html>
