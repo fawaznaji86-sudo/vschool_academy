@@ -151,6 +151,31 @@ async function mkUsr(e){e.preventDefault();const fn=document.getElementById('uFs
 async function mkFin(e){e.preventDefault();const sid=document.getElementById('fStu').value;await api('financial_records','','POST',{branch_id:usr.branch_id,student_id:sid,amount:+document.getElementById('fAmt').value,notes:document.getElementById('fNot').value,recorded_by:usr.id});await api('users','?id=eq.'+sid,'PATCH',{is_subscription_active:true});e.target.reset();alert('تم التفعيل!');ref();}
 async function mkMsg(e){e.preventDefault();await api('internal_messages','','POST',{branch_id:usr.branch_id,sender_id:usr.id,receiver_id:document.getElementById('mTo').value,message_text:document.getElementById('mBdy').value});document.getElementById('mBdy').value='';ref();}
 async function svSet(e){e.preventDefault();await api('platform_settings','?id=eq.1','PATCH',{platform_name_ar:document.getElementById('sAr').value,platform_name_en:document.getElementById('sEn').value,announcement_ticker:document.getElementById('sTk').value,banner_title:document.getElementById('sBt').value,banner_subtitle:document.getElementById('sBd').value,whatsapp_number:document.getElementById('sWa').value});alert('تم الحفظ!');}
+    if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('Service Worker Registered'))
+      .catch(err => console.log('Service Worker Error:', err));
+  });
+}
+
+let defP;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  defP = e;
+});
+
+function instApp() {
+  if (defP) {
+    defP.prompt();
+    defP.userChoice.then(() => {
+      defP = null;
+    });
+  } else {
+    alert('التطبيق مثبت بالفعل أو يمكنك تثبيته من قائمة المتصفح (الإضافة إلى الشاشة الرئيسية)');
+  }
+}
+                                                                                                                                                                                                                                                                                        
 </script>
 </body>
 </html>
