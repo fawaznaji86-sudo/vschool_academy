@@ -274,3 +274,69 @@
         </div>
       </div>
     </section>
+    <!-- 4. الاختبارات الذكية -->
+    <section id="examsTpl" class="hidden">
+      <div class="card">
+        <h3 style="color: var(--primary); margin-bottom: 10px;">إعداد اختبار (آلي / يدوي)</h3>
+        <div class="grid-3">
+          <div class="form-group">
+            <label>نوع الإعداد:</label>
+            <select id="examCreationMode" onchange="toggleExamBuilder()">
+              <option value="آلي">اختبار آلي</option>
+              <option value="يدوي">اختبار يدوي</option>
+            </select>
+          </div>
+          <div class="form-group"><label>المرحلة / الصف / الشعبة:</label><input type="text" id="examClassInfo"></div>
+          <div class="form-group"><label>نهاية وقت الاختبار:</label><input type="datetime-local" id="examEndTime"></div>
+          <div class="form-group"><label>عدد المحاولات (صلاحية المعلم):</label><input type="number" id="examAttempts" value="1"></div>
+        </div>
+
+        <div id="autoExamBuilder" class="card" style="background: white;">
+          <div class="grid-3">
+            <div class="form-group"><label>السؤال:</label><input type="text" id="qText"></div>
+            <div class="form-group"><label>مستوى السؤال:</label><select id="qLevel"><option>سهل</option><option>متوسط</option><option>متقدم</option></select></div>
+            <div class="form-group"><label>الدرجة:</label><input type="number" id="qScore" value="2"></div>
+            <div class="form-group"><label>الخيارات:</label><input type="text" id="qOptions"></div>
+            <div class="form-group"><label>الإجابة الصحيحة:</label><input type="text" id="qCorrect"></div>
+          </div>
+          <button type="button" onclick="addQuestionToExam()" class="btn btn-teal">+ إضافة سؤال</button>
+          <div id="questionsPreview" style="margin-top: 8px; font-size: 13px;"></div>
+        </div>
+        <button type="button" onclick="publishExam()" class="btn">نشر الاختبار</button>
+      </div>
+
+      <div class="card">
+        <h4>مراقبة اختبار الطالب (ذكاء اصطناعي)</h4>
+        <p style="font-size: 12px; margin: 8px 0;">الحالة: <span id="studentExamStatus" class="status-badge status-active">نشط</span> | التنبيهات: <strong id="aiAlertsCount">0</strong></p>
+        <button type="button" onclick="startAIProctoring()" class="btn btn-teal">بدء الاختبار والمراقبة</button>
+        <button type="button" onclick="submitStudentExam()" class="btn">تسليم الإجابة</button>
+      </div>
+    </section>
+
+    <!-- 5. الحضور والدرجات -->
+    <section id="attendanceGradesTpl" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">كشف الحضور</h3>
+          <div class="form-group"><label>الفئة:</label><select id="attCategory"><option>الطلاب</option><option>المعلمين</option><option>الموظفين</option><option>المشرفين</option></select></div>
+          <div class="form-group"><label>الاسم:</label><input type="text" id="attPersonName"></div>
+          <div class="form-group"><label>الحالة:</label><select id="attStatus"><option>حاضر</option><option>غائب</option><option>غائب بعذر</option><option>متأخر</option></select></div>
+          <button type="button" onclick="recordAttendance()" class="btn">حفظ الحضور</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--teal); margin-bottom: 10px;">كشف الدرجات</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>اسم الطالب:</label><input type="text" id="gradeStudentName"></div>
+            <div class="form-group"><label>القسم:</label><select id="gradeSection"><option>عربي</option><option>إنجليزي</option></select></div>
+            <div class="form-group"><label>الصف والشعبة:</label><input type="text" id="gradeClass"></div>
+            <div class="form-group"><label>المادة:</label><input type="text" id="gradeSubject"></div>
+            <div class="form-group"><label>المعلم (تلقائي):</label><input type="text" id="gradeTeacherName"></div>
+            <div class="form-group"><label>الفصل الدراسي:</label><select id="gradeSemester"><option>الفصل الأول</option><option>الفصل الثاني</option></select></div>
+            <div class="form-group"><label>العام الدراسي:</label><input type="text" id="gradeAcadYear" readonly></div>
+            <div class="form-group"><label>الدرجة:</label><input type="number" id="gradeScore"></div>
+          </div>
+          <button type="button" onclick="saveStudentGrade()" class="btn btn-teal">حفظ الدرجة</button>
+        </div>
+      </div>
+    </section>
