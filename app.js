@@ -1,7 +1,7 @@
 // =========================================================================
 // إعدادات الربط مع قاعدة بيانات Supabase (استبدل القيم بمفاتيح مشروعك)
 // =========================================================================
-const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+const SUPABASE_URL = 'sb_publishable_jq8XwNw273J0eCw1ko36GQ_26TvW0sI';
 const SUPABASE_KEY = 'https://awblyhbzwijtsqenallg.supabase.co/rest/v1/';
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
