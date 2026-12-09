@@ -1,9 +1,31 @@
 // =========================================================================
-// إعدادات الربط مع قاعدة بيانات Supabase (مضبوطة برابط مشروعك)
+// إعدادات الربط السريع (التحميل في الخلفية لفتح المنصة في أجزاء من الثانية)
 // =========================================================================
 const SUPABASE_URL = 'https://supabase.co';
 const SUPABASE_KEY = 'sb_publishable_jq8XwNw273J0eCw1ko36GQ_26TvW0sI';
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let supabase = null;
+
+// تحميل مكتبة قاعدة البيانات في الخلفية بعد فتح الواجهة فوراً
+function loadDatabaseInBackground() {
+  return new Promise((resolve) => {
+    if (supabase) return resolve(supabase);
+    if (window.supabase) {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      return resolve(supabase);
+    }
+    const script = document.createElement('script');
+    script.src = 'https://jsdelivr.net';
+    script.async = true;
+    script.onload = () => {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      resolve(supabase);
+    };
+    document.head.appendChild(script);
+  });
+}
+
+// بدء التحميل الصامت بعد ظهور الصفحة بـ 500 ملي ثانية
+setTimeout(loadDatabaseInBackground, 500);
 
 // المنطقة الزمنية الافتراضية للمنصة
 const TIMEZONE = 'Asia/Aden';
@@ -159,6 +181,7 @@ async function uploadFilesToSupabase(fileInputElement, folderName = 'general') {
     return [];
   }
 
+  await loadDatabaseInBackground();
   const uploadedUrls = [];
   for (let i = 0; i < fileInputElement.files.length; i++) {
     const file = fileInputElement.files[i];
@@ -198,6 +221,8 @@ function sendWhatsAppMessage(phoneNumber, messageText) {
 // =========================================================================
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  await loadDatabaseInBackground();
+
   const username = document.getElementById('loginUser').value.trim();
   const password = document.getElementById('loginPass').value;
 
@@ -248,6 +273,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
 document.getElementById('forceResetForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  await loadDatabaseInBackground();
+
   const p1 = document.getElementById('firstNewPass').value;
   const p2 = document.getElementById('firstConfirmPass').value;
   if (p1 !== p2) return alert('كلمات المرور غير متطابقة');
@@ -260,27 +287,3 @@ document.getElementById('forceResetForm').addEventListener('submit', async (e) =
     last_seen_timestamp: dt.fullStamp
   }).eq('id', currentUser.id);
 
-  alert(`تم حفظ كلمة المرور الدائمة بنجاح في: ${dt.fullStamp}`);
-  switchTab('userSettingsTpl');
-});
-
-document.getElementById('superadminPassForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!currentUser || currentUser.role !== 'superadmin') {
-    return alert('غير مصرح لك! هذه الصلاحية لمدير المنصة فقط.');
-  }
-
-  const oldP = document.getElementById('saOldPass').value;
-  const newP = document.getElementById('saNewPass').value;
-  if (oldP !== currentUser.password_hash) {
-    return alert('كلمة المرور الحالية غير صحيحة');
-  }
-
-  const dt = getSystemDateTime();
-  const { error } = await supabase.from('users_profiles').update({
-    password_hash: newP,
-    last_seen_timestamp: dt.fullStamp
-  }).eq('id', currentUser.id).eq('role', 'superadmin');
-
-  if (!error) {
-    currentUser.password_hash = newP;
