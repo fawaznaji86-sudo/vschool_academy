@@ -147,7 +147,7 @@ function toggleLanguage() {
 }
 
 // =========================================================================
-// 3. التهيئة عند فتح المنصة والتعبئة التلقائية للروابط العشوائية
+// 3. التهيئة عند فتح المنصة والتنقل بين التبويبات والتحكم بشريط الإعلان
 // =========================================================================
 window.onload = () => {
   initWhiteboard();
@@ -166,6 +166,12 @@ function switchTab(tabId, btn) {
   document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
   const target = document.getElementById(tabId);
   if (target) target.classList.remove('hidden');
+
+  // إظهار شريط الإعلان في واجهة المنصة الرئيسية فقط وإخفاؤه في البقية
+  const ticker = document.getElementById('topTickerBar');
+  if (ticker) {
+    ticker.style.display = (tabId === 'loginTpl') ? 'block' : 'none';
+  }
 
   if (btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -280,10 +286,3 @@ document.getElementById('forceResetForm').addEventListener('submit', async (e) =
   if (p1 !== p2) return alert('كلمات المرور غير متطابقة');
 
   const dt = getSystemDateTime();
-  await supabase.from('users_profiles').update({
-    password_hash: p1,
-    must_change_password: false,
-    invite_token: null,
-    last_seen_timestamp: dt.fullStamp
-  }).eq('id', currentUser.id);
-
