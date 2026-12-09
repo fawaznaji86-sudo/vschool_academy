@@ -2,7 +2,7 @@
 // إعدادات الربط مع قاعدة بيانات Supabase (مضبوطة برابط مشروعك)
 // =========================================================================
 const SUPABASE_URL = 'https://supabase.co';
-const SUPABASE_KEY = 'هنا_ضع_مفتاح_ANON_PUBLIC_الخاص_بك';
+const SUPABASE_KEY = 'sb_publishable_jq8XwNw273J0eCw1ko36GQ_26TvW0sI';
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // المنطقة الزمنية الافتراضية للمنصة
