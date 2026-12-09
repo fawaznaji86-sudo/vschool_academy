@@ -340,3 +340,78 @@
         </div>
       </div>
     </section>
+    <!-- 6. الفصول التفاعلية والبث المرئي والسبورة -->
+    <section id="liveClassTpl" class="hidden">
+      <div class="card">
+        <h3>الفصول التفاعلية والبث المرئي المباشر</h3>
+        <div class="grid-3" style="margin-top: 10px;">
+          <div class="form-group"><label>الصف والشعبة:</label><input type="text" id="vcClass"></div>
+          <div class="form-group"><label>المادة:</label><input type="text" id="vcSubject"></div>
+          <div class="form-group"><label>المعلم:</label><input type="text" id="vcTeacher"></div>
+          <div class="form-group"><label>اليوم:</label><input type="text" id="vcDay"></div>
+        </div>
+        <button type="button" onclick="startLiveVideoSession()" class="btn btn-teal">بدء البث المرئي المباشر</button>
+        <div id="videoContainer" style="margin-top: 12px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <h4>السبورة التفاعلية المباشرة</h4>
+          <div>
+            <input type="color" id="boardColor" value="#1E3A8A">
+            <button type="button" onclick="clearWhiteboard()" class="btn btn-danger" style="padding: 5px 10px;">مسح</button>
+          </div>
+        </div>
+        <canvas id="whiteboardCanvas"></canvas>
+        <p id="boardSaveStatus" style="font-size: 12px; color: var(--teal); margin-top: 5px;">الحفظ التلقائي مفعل</p>
+      </div>
+    </section>
+
+    <!-- 7. إعدادات المستخدم -->
+    <section id="userSettingsTpl" class="hidden">
+      <div class="card" style="max-width: 550px; margin: 0 auto;">
+        <h3>إعدادات حسابك</h3>
+        <div id="dynamicUserSettings" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- 8. لوحة تحكم مدير المنصة (Superadmin) -->
+    <section id="superadminTpl" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h4>تغيير كلمة مرور مدير المنصة</h4>
+          <form id="superadminPassForm">
+            <div class="form-group"><label>كلمة المرور الحالية:</label><input type="password" id="saOldPass" required></div>
+            <div class="form-group"><label>كلمة المرور الجديدة:</label><input type="password" id="saNewPass" required></div>
+            <button type="submit" class="btn btn-teal">حفظ كلمة المرور الجديدة</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h4>إنشاء رابط دخول عشوائي وصلاحيات</h4>
+          <div class="form-group"><label>معرف المستخدم (الاسم / الهاتف / واتساب):</label><input type="text" id="saInviteUser"></div>
+          <div class="form-group">
+            <label>الصلاحية:</label>
+            <select id="saInviteRole">
+              <option value="teacher">معلم</option>
+              <option value="student">طالب</option>
+              <option value="parent">ولي أمر الطالب</option>
+              <option value="educational_supervisor">مشرف تربوي</option>
+              <option value="academic_supervisor">مشرف أكاديمي</option>
+              <option value="branch_manager">مدير فرع</option>
+            </select>
+          </div>
+          <button type="button" onclick="generateMagicInvite()" class="btn">توليد الرابط والبيانات</button>
+          <div id="saMagicOutput" style="margin-top: 10px; font-size: 12px; word-break: break-all;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 أكاديمية فيرتشوال سكول (V-School) | تطوير وبرمجة: <strong>فواز العمراني</strong>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
