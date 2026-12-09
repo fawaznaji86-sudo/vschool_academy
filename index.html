@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#1E3A8A">
   <link rel="manifest" href="./manifest.json">
   <title>أكاديمية فيرتشوال سكول | V-School</title>
-  <!-- الرابط الصحيح والكامل لمكتبة Supabase -->
   <script src="https://jsdelivr.net"></script>
   <style>
     :root {
@@ -36,7 +35,25 @@
 
     .top-bar {
       max-width: 1250px; margin: 0 auto;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+
+    /* تنسيق الشعار مقابل اسم المنصة */
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .academy-logo-box {
+      width: 56px;
+      height: 56px;
+      background: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
     }
 
     .calendar-widget {
@@ -53,7 +70,7 @@
     }
 
     .nav-tabs {
-      max-width: 1250px; margin: 15px auto 0 auto;
+      max-width: 1250px; margin: 16px auto 0 auto;
       display: flex; flex-wrap: wrap; gap: 6px;
     }
     .tab-btn {
@@ -62,6 +79,7 @@
     }
     .tab-btn:hover, .tab-btn.active { background: white; color: var(--primary); font-weight: bold; }
 
+    /* الحاوية الرئيسية المتصلة بالترويسة */
     main {
       max-width: 1250px; width: 95%;
       margin: -40px auto 30px auto;
@@ -69,6 +87,35 @@
       border-radius: 20px; padding: 25px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
       flex: 1;
+    }
+
+    /* شريط الإعلان المتحرك في أعلى واجهة المنصة فقط */
+    .home-announcement-bar {
+      background: linear-gradient(90deg, #EFF6FF, #F0FDFA);
+      border: 1px solid #BAE6FD;
+      border-right: 5px solid var(--amber);
+      border-radius: 12px;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .announcement-tag {
+      background: var(--amber);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .announcement-marquee {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
     }
 
     .card {
@@ -93,13 +140,11 @@
     .btn-danger { background: var(--danger); }
     .hidden { display: none !important; }
 
-    /* السبورة التفاعلية */
     canvas#whiteboardCanvas {
       border: 2px solid var(--primary); border-radius: 12px; background: white;
       width: 100%; height: 350px; cursor: crosshair; touch-action: none;
     }
 
-    /* حاوية الفيديو المباشر */
     #videoContainer {
       width: 100%; height: 420px; border-radius: 12px; overflow: hidden;
       border: 2px solid var(--teal); background: #0F172A;
@@ -118,27 +163,37 @@
 </head>
 <body>
 
-  <!-- الترويسة المتصلة -->
   <header>
     <div class="top-bar">
-      <div>
-        <h2 data-i18n="platformTitle">أكاديمية فيرتشوال سكول | V-School</h2>
-        <span style="font-size: 12px; opacity: 0.9;" data-i18n="platformSub">منصة تعليمية متكاملة (القسم العربي & القسم الإنجليزي)</span>
+      <!-- الشعار التعليمي المصمم خصيصاً مقابل اسم المنصة -->
+      
+        <div class="academy-logo-box" title="شعار أكاديمية V-School">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+            <!-- قبعة التخرج -->
+            <path d="M32 8L4 22L32 36L60 22L32 8Z" fill="#1E3A8A"/>
+            <path d="M52 26V39C52 39 43 45 32 45C21 45 12 39 12 39V26" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+            <!-- حرف V مدمج ككتاب مفتوح -->
+            <path d="M21 24L32 46L43 24" stroke="#D97706" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="56" cy="24" r="2.5" fill="#D97706"/>
+            <path d="M56 26.5V35" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h2 data-i18n="platformTitle" style="font-size: 20px;">أكاديمية فيرتشوال سكول | V-School</h2>
+          <span style="font-size: 12px; opacity: 0.9;" data-i18n="platformSub">منصة تعليمية متكاملة (القسم العربي & القسم الإنجليزي)</span>
+        </div>
       </div>
 
       <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-        <!-- التقويم المزدوج بالوقت والتاريخ -->
         <div class="calendar-widget">
           <span id="hijriDateBox">هجري: --</span> |
           <span id="gregorianDateBox">ميلادي: --</span> |
           <span id="liveClockBox" style="color: #99F6E4; font-weight: bold;">00:00:00</span>
         </div>
-        <!-- زر تغيير لغة المنصة بالكامل -->
         <button class="lang-switch-btn" onclick="toggleLanguage()" id="langToggleBtn">English / عربي</button>
       </div>
     </div>
 
-    <!-- قوائم القوالب -->
     <nav class="nav-tabs">
       <button class="tab-btn active" onclick="switchTab('loginTpl', this)" data-i18n="navLogin">الدخول والحالة</button>
       <button class="tab-btn" onclick="switchTab('admissionTpl', this)" data-i18n="navAdmission">تقديم موظف / تسجيل طالب</button>
@@ -152,70 +207,3 @@
   </header>
 
   <main>
-    <!-- 1. قالب تسجيل الدخول وحالة المستخدمين -->
-    <section id="loginTpl">
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="color: var(--primary); margin-bottom: 12px;" data-i18n="loginHeading">تسجيل الدخول الموحد</h3>
-          <form id="loginForm">
-            <div class="form-group">
-              <label data-i18n="lblUsername">اسم المستخدم (الاسم الأول / الهاتف / واتساب):</label>
-              <input type="text" id="loginUser" required>
-            </div>
-            <div class="form-group">
-              <label data-i18n="lblPassword">كلمة المرور:</label>
-              <input type="password" id="loginPass" required>
-            </div>
-            <button type="submit" class="btn" style="width: 100%;" data-i18n="btnLogin">تسجيل الدخول</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3 style="color: var(--teal); margin-bottom: 10px;" data-i18n="activeUsersHeading">حالة المستخدمين المباشرة (نشط / غير نشط)</h3>
-          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">يُطبق تلقائياً على: مدير الفرع، الموظفين الإداريين، المشرفين، المعلمين، والطلاب بالتاريخ والوقت.</p>
-          <div id="liveUsersStatusList" style="font-size: 13px; line-height: 1.9;">
-            <div>• مدير الفرع: <span class="status-badge status-active">نشط الآن</span> <small id="stamp1"></small></div>
-            <div>• شؤون الطلاب / الحسابات / شؤون الموظفين: <span class="status-badge status-active">نشط</span></div>
-            <div>• المشرف التربوي / المشرف التعليمي: <span class="status-badge status-active">نشط</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- قالب الإجبار على تغيير كلمة المرور المؤقتة -->
-    <section id="forceResetTpl" class="hidden">
-      <div class="card" style="max-width: 480px; margin: 0 auto;">
-        <h3 style="color: var(--primary); margin-bottom: 10px;">تعيين كلمة مرور دائمة</h3>
-        <form id="forceResetForm">
-          <div class="form-group">
-            <label>كلمة المرور الجديدة:</label>
-            <input type="password" id="firstNewPass" required>
-          </div>
-          <div class="form-group">
-            <label>تأكيد كلمة المرور الجديدة:</label>
-            <input type="password" id="firstConfirmPass" required>
-          </div>
-          <button type="submit" class="btn btn-teal" style="width: 100%;">حفظ والدخول</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- 2. قالب تقديم موظف / تسجيل طالب ورفع البيانات بكل الصيغ -->
-    <section id="admissionTpl" class="hidden">
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="color: var(--primary); margin-bottom: 10px;">تقديم موظف (كافة التخصصات والإداريين)</h3>
-          <form id="empAppForm" oninput="autoSave('emp_draft', this)">
-            <div class="form-group">
-              <label>الاسم الكامل:</label>
-              <input type="text" name="empName" required>
-            </div>
-            <div class="form-group">
-              <label>الوظيفة المتقدم لها:</label>
-              <select name="empRole">
-                <option value="معلم">معلم</option>
-                <option value="مدير فرع">مدير فرع</option>
-                <option value="الحسابات">موظف إداري - الحسابات</option>
-                <option value="شؤون الطلاب">موظف إداري - شؤون الطلاب</option>
-                <option value="شؤون الموظفين">موظف إداري - شؤون الموظفين</option>
-                <option value="مشرف تربوي">مشرف تربوي</option>
