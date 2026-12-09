@@ -207,3 +207,155 @@
   </header>
 
   <main>
+    <!-- 1. قالب واجهة المنصة الرئيسية والدخول (يحتوي على شريط الإعلان المتحرك في أعلاه فقط) -->
+    <section id="loginTpl">
+      <!-- شريط الإعلان المتحرك الخاص بواجهة المنصة فقط -->
+      <div class="home-announcement-bar">
+        <span class="announcement-tag">إعلانات الأكاديمية</span>
+        <div class="announcement-marquee">
+          <marquee behavior="scroll" direction="right" scrollamount="5">
+            مرحباً بكم في أكاديمية فيرتشوال سكول (V-School) للتعليم عن بُعد • التسجيل متاح الآن للعام الدراسي الجديد (الفصل الدراسي الأول والفصل الدراسي الثاني) في القسمين العربي والإنجليزي • نتمنى لجميع طلابنا ومعلمينا عاماً دراسياً حافلاً بالنجاح والتميز.
+          </marquee>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 12px;" data-i18n="loginHeading">تسجيل الدخول الموحد</h3>
+          <form id="loginForm">
+            <div class="form-group">
+              <label data-i18n="lblUsername">اسم المستخدم (الاسم الأول / الهاتف / واتساب):</label>
+              <input type="text" id="loginUser" required>
+            </div>
+            <div class="form-group">
+              <label data-i18n="lblPassword">كلمة المرور:</label>
+              <input type="password" id="loginPass" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;" data-i18n="btnLogin">تسجيل الدخول</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--teal); margin-bottom: 10px;" data-i18n="activeUsersHeading">حالة المستخدمين المباشرة (نشط / غير نشط)</h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">يُطبق تلقائياً على: مدير الفرع، الموظفين الإداريين، المشرفين، المعلمين، والطلاب بالتاريخ والوقت.</p>
+          <div id="liveUsersStatusList" style="font-size: 13px; line-height: 1.9;">
+            <div>• مدير الفرع: <span class="status-badge status-active">نشط الآن</span></div>
+            <div>• شؤون الطلاب / الحسابات / شؤون الموظفين: <span class="status-badge status-active">نشط</span></div>
+            <div>• المشرف التربوي / المشرف التعليمي: <span class="status-badge status-active">نشط</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قالب الإجبار على تغيير كلمة المرور المؤقتة -->
+    <section id="forceResetTpl" class="hidden">
+      <div class="card" style="max-width: 480px; margin: 0 auto;">
+        <h3 style="color: var(--primary); margin-bottom: 10px;">تعيين كلمة مرور دائمة</h3>
+        <form id="forceResetForm">
+          <div class="form-group">
+            <label>كلمة المرور الجديدة:</label>
+            <input type="password" id="firstNewPass" required>
+          </div>
+          <div class="form-group">
+            <label>تأكيد كلمة المرور الجديدة:</label>
+            <input type="password" id="firstConfirmPass" required>
+          </div>
+          <button type="submit" class="btn btn-teal" style="width: 100%;">حفظ والدخول</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. قالب تقديم موظف / تسجيل طالب -->
+    <section id="admissionTpl" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">تقديم موظف (كافة التخصصات والإداريين)</h3>
+          <form id="empAppForm" oninput="autoSave('emp_draft', this)">
+            <div class="form-group">
+              <label>الاسم الكامل:</label>
+              <input type="text" name="empName" required>
+            </div>
+            <div class="form-group">
+              <label>الوظيفة المتقدم لها:</label>
+              <select name="empRole">
+                <option value="معلم">معلم</option>
+                <option value="مدير فرع">مدير فرع</option>
+                <option value="الحسابات">موظف إداري - الحسابات</option>
+                <option value="شؤون الطلاب">موظف إداري - شؤون الطلاب</option>
+                <option value="شؤون الموظفين">موظف إداري - شؤون الموظفين</option>
+                <option value="مشرف تربوي">مشرف تربوي</option>
+                <option value="مشرف تعليمي">مشرف تعليمي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>رفع البيانات والوثائق (جميع الصيغ):</label>
+              <input type="file" id="empFiles" multiple accept="*/*">
+            </div>
+            <button type="submit" class="btn">إرسال وحفظ تلقائي</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--teal); margin-bottom: 10px;">تسجيل طالب جديد</h3>
+          <form id="stuRegForm" oninput="autoSave('stu_draft', this)">
+            <div class="form-group">
+              <label>اسم الطالب الرباعي:</label>
+              <input type="text" name="stuName" required>
+            </div>
+            <div class="form-group">
+              <label>القسم والمرحلة:</label>
+              <select name="stuSection">
+                <option value="عربي - تمهيدي">القسم العربي - تمهيدي</option>
+                <option value="عربي - أساسي">القسم العربي - أساسي</option>
+                <option value="عربي - ثانوي">القسم العربي - ثانوي</option>
+                <option value="إنجليزي - International">القسم الإنجليزي - International</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>رفع البيانات والشهادات (جميع الصيغ):</label>
+              <input type="file" id="stuFiles" multiple accept="*/*">
+            </div>
+            <button type="submit" class="btn btn-teal">اعتماد تسجيل الطالب</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. قالب إعداد الدروس والواجبات -->
+    <section id="lessonsTpl" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">إعداد درس جديد</h3>
+          <div class="form-group">
+            <label>عنوان الدرس والمادة:</label>
+            <input type="text" id="lessonTitle" placeholder="مثال: الدرس الأول - الرياضيات">
+          </div>
+          <div class="form-group">
+            <label>المرحلة / الصف / الشعبة:</label>
+            <input type="text" id="lessonTarget" placeholder="المرحلة الأساسية - الصف الخامس - شعبة أ">
+          </div>
+          <div class="form-group">
+            <label>رفع ملفات الدرس (جميع الصيغ):</label>
+            <input type="file" id="lessonFiles" multiple accept="*/*">
+          </div>
+          <button onclick="publishItem('درس')" class="btn">نشر الدرس وتوثيق الوقت</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--teal); margin-bottom: 10px;">إعداد واجب منزلي</h3>
+          <div class="form-group">
+            <label>عنوان الواجب:</label>
+            <input type="text" id="hwTitle" placeholder="واجب الوحدة الأولى">
+          </div>
+          <div class="form-group">
+            <label>موعد التسليم النهائي:</label>
+            <input type="datetime-local" id="hwDeadline">
+          </div>
+          <div class="form-group">
+            <label>رفع مرفقات الواجب (بكل الصيغ):</label>
+            <input type="file" id="hwFiles" multiple accept="*/*">
+          </div>
+          <button onclick="publishItem('واجب')" class="btn btn-teal">نشر الواجب وتوثيق الوقت</button>
+        </div>
+      </div>
+    </section>
