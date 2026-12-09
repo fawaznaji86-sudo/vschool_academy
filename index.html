@@ -529,3 +529,103 @@
         </div>
       </div>
     </section>
+    <!-- 6. قالب الفصول التفاعلية والبث المرئي والسبورة -->
+    <section id="liveClassTpl" class="hidden">
+      <div class="card">
+        <h3 style="color: var(--primary); margin-bottom: 10px;">إنشاء وإدارة الفصول التفاعلية</h3>
+        <div class="grid-3">
+          <div class="form-group"><label>المرحلة / الصف / الشعبة:</label><input type="text" id="vcClass" placeholder="ثانوي - ثاني ثانوي - أ"></div>
+          <div class="form-group"><label>المادة:</label><input type="text" id="vcSubject" placeholder="الفيزياء"></div>
+          <div class="form-group"><label>المعلم:</label><input type="text" id="vcTeacher"></div>
+          <div class="form-group"><label>اليوم:</label><input type="text" id="vcDay" placeholder="الأربعاء"></div>
+        </div>
+        <button onclick="startLiveVideoSession()" class="btn btn-teal">بدء الفصل التفاعلي والبث المرئي (صوت وصورة مباشر)</button>
+      </div>
+
+      <div class="card">
+        <h4 style="margin-bottom: 8px;">البث المرئي والصوتي المباشر</h4>
+        <div id="videoContainer">
+          <p style="color: white; text-align: center; padding-top: 180px;">اضغط على "بدء الفصل التفاعلي" لتشغيل الكاميرا والميكروفون مباشرة</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+          <h4>السبورة التفاعلية المباشرة (حفظ تلقائي بالتاريخ والوقت)</h4>
+          <div>
+            <select id="boardModeSelect" style="padding: 6px; border-radius: 6px;">
+              <option value="teacher_only">بصلاحية المعلم فقط (جماعي للطلاب)</option>
+              <option value="interactive_multi">تفاعل المعلم والطالب (فردي ومتعدد)</option>
+            </select>
+            <input type="color" id="boardColor" value="#1E3A8A">
+            <button onclick="clearWhiteboard()" class="btn btn-danger" style="padding: 6px 10px;">مسح السبورة</button>
+          </div>
+        </div>
+        <canvas id="whiteboardCanvas"></canvas>
+        <p id="boardSaveStatus" style="font-size: 12px; color: var(--teal); margin-top: 6px;">الحفظ التلقائي مفعل...</p>
+      </div>
+    </section>
+
+    <!-- 7. قالب إعدادات المستخدم -->
+    <section id="userSettingsTpl" class="hidden">
+      <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <h3 style="color: var(--primary); margin-bottom: 10px;">إعدادات حسابك الشخصي (حسب الصلاحيات الممنوحة)</h3>
+        <div id="dynamicUserSettings">
+          <p style="font-size: 13px; color: var(--text-muted);">قم بتسجيل الدخول لعرض الإعدادات والصلاحيات المخصصة لدورك الوظيفي أو الدراسي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. لوحة تحكم مدير المنصة (Superadmin) -->
+    <section id="superadminTpl" class="hidden">
+      <h3 style="color: var(--primary); margin-bottom: 15px;">لوحة تحكم مدير المنصة (Superadmin)</h3>
+      <div class="grid-2">
+        <div class="card" style="border-right: 4px solid var(--teal);">
+          <h4>تغيير كلمة مرور مدير المنصة الخاص بك</h4>
+          <form id="superadminPassForm">
+            <div class="form-group">
+              <label>كلمة المرور الحالية:</label>
+              <input type="password" id="saOldPass" required>
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور الجديدة:</label>
+              <input type="password" id="saNewPass" required>
+            </div>
+            <button type="submit" class="btn btn-teal">حفظ كلمة المرور الجديدة</button>
+          </form>
+        </div>
+
+        <div class="card" style="border-right: 4px solid var(--primary);">
+          <h4>إنشاء رابط دخول عشوائي وصلاحيات</h4>
+          <div class="form-group">
+            <label>معرف المستخدم (الاسم الأول / الهاتف / واتساب):</label>
+            <input type="text" id="saInviteUser" placeholder="الاسم الأول أو رقم الهاتف أو الواتساب">
+          </div>
+          <div class="form-group">
+            <label>الصلاحية الممنوحة:</label>
+            <select id="saInviteRole">
+              <option value="teacher">معلم</option>
+              <option value="student">طالب</option>
+              <option value="parent">ولي أمر الطالب</option>
+              <option value="educational_supervisor">مشرف تربوي</option>
+              <option value="academic_supervisor">مشرف أكاديمي</option>
+              <option value="branch_manager">مدير فرع</option>
+              <option value="accounts">موظف إداري - الحسابات</option>
+              <option value="student_affairs">موظف إداري - شؤون الطلاب</option>
+              <option value="hr_affairs">موظف إداري - شؤون الموظفين</option>
+            </select>
+          </div>
+          <button onclick="generateMagicInvite()" class="btn">توليد الرابط والبيانات</button>
+          <div id="saMagicOutput" style="margin-top: 10px; font-size: 12px; word-break: break-all;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 أكاديمية فيرتشوال سكول (V-School) | تطوير وبرمجة: <strong>فواز العمراني</strong>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
