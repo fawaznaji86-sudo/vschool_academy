@@ -359,3 +359,173 @@
         </div>
       </div>
     </section>
+    <!-- 4. قالب الاختبارات الذكية ومراقبة الذكاء الاصطناعي -->
+    <section id="examsTpl" class="hidden">
+      <div class="card">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">إعداد اختبار (آلي / يدوي)</h3>
+        <div class="grid-3">
+          <div class="form-group">
+            <label>نوع إعداد الاختبار:</label>
+            <select id="examCreationMode" onchange="toggleExamBuilder()">
+              <option value="آلي">اختبار آلي (تصحيح فوري)</option>
+              <option value="يدوي">اختبار يدوي (ملف / مقالي)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>نوع الاختبار:</label>
+            <select id="examCategory">
+              <option value="شهري">اختبار شهري</option>
+              <option value="نصفي">اختبار نصفي (نهاية الفصل الأول)</option>
+              <option value="نهائي">اختبار نهائي (نهاية العام)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المرحلة / الصف / الشعبة:</label>
+            <input type="text" id="examClassInfo" placeholder="ثانوي - الصف الأول - شعبة ب">
+          </div>
+          <div class="form-group">
+            <label>تاريخ ووقت نشر الاختبار:</label>
+            <input type="datetime-local" id="examPublishTime">
+          </div>
+          <div class="form-group">
+            <label>بداية وقت إجراء الاختبار:</label>
+            <input type="datetime-local" id="examStartTime">
+          </div>
+          <div class="form-group">
+            <label>نهاية وقت الاختبار (يُغلق الاستلام تلقائياً):</label>
+            <input type="datetime-local" id="examEndTime">
+          </div>
+          <div class="form-group">
+            <label>عدد محاولات إعادة الحل (بصلاحية المعلم فقط):</label>
+            <input type="number" id="examAttempts" value="1" min="1" max="5">
+          </div>
+        </div>
+
+        <div id="autoExamBuilder" class="card" style="background: white; margin-top: 10px;">
+          <h4>إدراج سؤال في الاختبار الآلي</h4>
+          <div class="grid-3">
+            <div class="form-group">
+              <label>نص السؤال:</label>
+              <input type="text" id="qText" placeholder="اكتب السؤال هنا...">
+            </div>
+            <div class="form-group">
+              <label>نوع السؤال:</label>
+              <select id="qType">
+                <option value="mcq">اختيار من متعدد</option>
+                <option value="tf">صح أو خطأ</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>مستوى السؤال:</label>
+              <select id="qLevel">
+                <option value="سهل">سهل</option>
+                <option value="متوسط">متوسط</option>
+                <option value="متقدم">متقدم (مهارات عليا)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>درجة السؤال:</label>
+              <input type="number" id="qScore" value="2">
+            </div>
+            <div class="form-group">
+              <label>الخيارات (افصل بينها بفاصلة):</label>
+              <input type="text" id="qOptions" placeholder="خيار 1، خيار 2، خيار 3">
+            </div>
+            <div class="form-group">
+              <label>الإجابة الصحيحة:</label>
+              <input type="text" id="qCorrect">
+            </div>
+          </div>
+          <button onclick="addQuestionToExam()" class="btn btn-teal">+ إضافة السؤال وحفظ تلقائي</button>
+          <div id="questionsPreview" style="margin-top: 10px; font-size: 13px;"></div>
+        </div>
+        <button onclick="publishExam()" class="btn" style="margin-top: 10px;">اعتماد ونشر الاختبار</button>
+      </div>
+
+      <div class="card" style="border-right: 4px solid var(--amber);">
+        <h3 style="color: var(--amber); margin-bottom: 8px;">واجهة أداء الاختبار ومراقبة الذكاء الاصطناعي (AI Proctoring)</h3>
+        <p style="font-size: 12px; margin-bottom: 10px;">
+          حالة الطالب: <span id="studentExamStatus" class="status-badge status-active">نشط داخل الاختبار</span> | 
+          تنبيهات الذكاء الاصطناعي: <strong id="aiAlertsCount" style="color: var(--danger);">0</strong>
+        </p>
+        <button onclick="startAIProctoring()" class="btn btn-teal">بدء الاختبار وتفعيل مراقبة الذكاء الاصطناعي</button>
+        <button onclick="submitStudentExam()" class="btn">تسليم الإجابة وتوثيق الوقت</button>
+      </div>
+    </section>
+
+    <!-- 5. قالب كشف الحضور وكشف درجات الطلاب -->
+    <section id="attendanceGradesTpl" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">كشف الحضور اليومي (موثق بالهجري والميلادي)</h3>
+          <div class="form-group">
+            <label>الفئة:</label>
+            <select id="attCategory">
+              <option value="الطلاب">الطلاب</option>
+              <option value="المعلمين">المعلمين</option>
+              <option value="الموظفين">الموظفين الإداريين</option>
+              <option value="المشرفين">المشرفين</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الاسم:</label>
+            <input type="text" id="attPersonName" placeholder="أدخل الاسم">
+          </div>
+          <div class="form-group">
+            <label>حالة الحضور:</label>
+            <select id="attStatus">
+              <option value="حاضر">حاضر</option>
+              <option value="غائب">غائب</option>
+              <option value="غائب بعذر">غائب بعذر</option>
+              <option value="متأخر">متأخر</option>
+            </select>
+          </div>
+          <button onclick="recordAttendance()" class="btn">حفظ الحضور بالوقت والتاريخ</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--teal); margin-bottom: 10px;">كشف درجات الطلاب</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>اسم الطالب:</label>
+              <input type="text" id="gradeStudentName">
+            </div>
+            <div class="form-group">
+              <label>نوع القسم الدراسي:</label>
+              <select id="gradeSection">
+                <option value="عربي">القسم العربي</option>
+                <option value="إنجليزي">القسم الإنجليزي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المرحلة / الصف / الشعبة:</label>
+              <input type="text" id="gradeClass" placeholder="أساسي - الصف السادس - أ">
+            </div>
+            <div class="form-group">
+              <label>المادة الدراسية:</label>
+              <input type="text" id="gradeSubject">
+            </div>
+            <div class="form-group">
+              <label>اسم المعلم (تلقائي وقابل للتعديل):</label>
+              <input type="text" id="gradeTeacherName">
+            </div>
+            <div class="form-group">
+              <label>الفصل الدراسي:</label>
+              <select id="gradeSemester">
+                <option value="الفصل الأول">الفصل الدراسي الأول</option>
+                <option value="الفصل الثاني">الفصل الدراسي الثاني</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>العام الدراسي (تلقائي حسب التقويم):</label>
+              <input type="text" id="gradeAcadYear" readonly>
+            </div>
+            <div class="form-group">
+              <label>الدرجة المستحقة:</label>
+              <input type="number" id="gradeScore">
+            </div>
+          </div>
+          <button onclick="saveStudentGrade()" class="btn btn-teal">حفظ الدرجة وعرض الوقت والتاريخ</button>
+        </div>
+      </div>
+    </section>
