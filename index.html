@@ -172,3 +172,105 @@
   </header>
 
   <main>
+    <!-- 1. واجهة المنصة الرئيسية والدخول -->
+    <section id="loginTpl">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 12px;" data-i18n="loginHeading">تسجيل الدخول الموحد</h3>
+          <form id="loginForm">
+            <div class="form-group">
+              <label data-i18n="lblUsername">اسم المستخدم (الاسم الأول / الهاتف / واتساب):</label>
+              <input type="text" id="loginUser" required>
+            </div>
+            <div class="form-group">
+              <label data-i18n="lblPassword">كلمة المرور:</label>
+              <input type="password" id="loginPass" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;" data-i18n="btnLogin">تسجيل الدخول</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--teal); margin-bottom: 10px;" data-i18n="activeUsersHeading">حالة المستخدمين المباشرة (نشط / غير نشط)</h3>
+          <div style="font-size: 13px; line-height: 1.9;">
+            <div>• مدير الفرع: <span class="status-badge status-active">نشط الآن</span></div>
+            <div>• شؤون الطلاب / الحسابات / شؤون الموظفين: <span class="status-badge status-active">نشط</span></div>
+            <div>• المشرف التربوي / المشرف التعليمي: <span class="status-badge status-active">نشط</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تغيير كلمة المرور المؤقتة -->
+    <section id="forceResetTpl" class="hidden">
+      <div class="card" style="max-width: 450px; margin: 0 auto;">
+        <h3 style="color: var(--primary); margin-bottom: 10px;">تعيين كلمة مرور دائمة</h3>
+        <form id="forceResetForm">
+          <div class="form-group"><label>كلمة المرور الجديدة:</label><input type="password" id="firstNewPass" required></div>
+          <div class="form-group"><label>تأكيد كلمة المرور الجديدة:</label><input type="password" id="firstConfirmPass" required></div>
+          <button type="submit" class="btn btn-teal" style="width: 100%;">حفظ والدخول</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. تقديم موظف / تسجيل طالب -->
+    <section id="admissionTpl" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">تقديم موظف</h3>
+          <form id="empAppForm" oninput="autoSave('emp_draft', this)">
+            <div class="form-group"><label>الاسم الكامل:</label><input type="text" name="empName" required></div>
+            <div class="form-group">
+              <label>الوظيفة:</label>
+              <select name="empRole">
+                <option value="معلم">معلم</option>
+                <option value="مدير فرع">مدير فرع</option>
+                <option value="الحسابات">موظف إداري - الحسابات</option>
+                <option value="شؤون الطلاب">موظف إداري - شؤون الطلاب</option>
+                <option value="شؤون الموظفين">موظف إداري - شؤون الموظفين</option>
+                <option value="مشرف تربوي">مشرف تربوي</option>
+                <option value="مشرف تعليمي">مشرف تعليمي</option>
+              </select>
+            </div>
+            <div class="form-group"><label>رفع الوثائق (جميع الصيغ):</label><input type="file" multiple accept="*/*"></div>
+            <button type="submit" class="btn">إرسال وحفظ تلقائي</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--teal); margin-bottom: 10px;">تسجيل طالب جديد</h3>
+          <form id="stuRegForm" oninput="autoSave('stu_draft', this)">
+            <div class="form-group"><label>اسم الطالب الرباعي:</label><input type="text" name="stuName" required></div>
+            <div class="form-group">
+              <label>القسم والمرحلة:</label>
+              <select name="stuSection">
+                <option value="عربي - تمهيدي">القسم العربي - تمهيدي</option>
+                <option value="عربي - أساسي">القسم العربي - أساسي</option>
+                <option value="عربي - ثانوي">القسم العربي - ثانوي</option>
+                <option value="إنجليزي - International">القسم الإنجليزي - International</option>
+              </select>
+            </div>
+            <div class="form-group"><label>رفع الشهادات (جميع الصيغ):</label><input type="file" multiple accept="*/*"></div>
+            <button type="submit" class="btn btn-teal">اعتماد تسجيل الطالب</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. الدروس والواجبات -->
+    <section id="lessonsTpl" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary); margin-bottom: 10px;">إعداد درس</h3>
+          <div class="form-group"><label>عنوان الدرس:</label><input type="text" id="lessonTitle"></div>
+          <div class="form-group"><label>رفع ملفات الدرس (كل الصيغ):</label><input type="file" multiple accept="*/*"></div>
+          <button type="button" onclick="publishItem('درس')" class="btn">نشر الدرس</button>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--teal); margin-bottom: 10px;">إعداد واجب</h3>
+          <div class="form-group"><label>عنوان الواجب:</label><input type="text" id="hwTitle"></div>
+          <div class="form-group"><label>رفع ملفات الواجب (كل الصيغ):</label><input type="file" multiple accept="*/*"></div>
+          <button type="button" onclick="publishItem('واجب')" class="btn btn-teal">نشر الواجب</button>
+        </div>
+      </div>
+    </section>
